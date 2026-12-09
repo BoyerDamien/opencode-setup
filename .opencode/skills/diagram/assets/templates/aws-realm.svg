@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 504" width="1000" height="504" role="img" aria-label="AWS architecture of one realm: Cloudflare in front, one account, one VPC with a public loadbalancer tier and private service and data tiers; the ALB routes to EKS, which reads Secrets Manager, Aurora, Valkey and S3">
+<title>One realm, one VPC, three subnet tiers</title>
+
+<style>
+:root{color-scheme:light dark;--card:#ffffff;--text:#021715;--muted:#5d6968;--line:#8B949E}
+@media (prefers-color-scheme:dark){:root{--card:#191919;--text:#ffffff;--muted:#b3bcbb;--line:#6E7781}}
+svg{font-family:"Aeonik",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.card{fill:var(--card);fill-opacity:.95;stroke:var(--line);stroke-opacity:.6}
+.name{font-size:12.5px;font-weight:700;fill:var(--text)} .detail{font-size:11px;fill:var(--muted)}
+.grp{font-size:13px;font-weight:600} .ico{fill:none;stroke:#fff;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.path{stroke:#ED7100;stroke-width:2;fill:none;stroke-linejoin:round;marker-end:url(#end-o)}
+.flow{stroke:#8B949E;stroke-width:2;fill:none;stroke-linejoin:round;marker-end:url(#end-g)}
+.legend{font-size:11.5px;fill:var(--text)} .legend.muted{fill:var(--muted)}
+</style>
+<defs>
+<marker id="end-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ED7100"/></marker>
+<marker id="end-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8B949E"/></marker>
+<symbol id="aws-eks" viewBox="0 0 100 100"><g fill="#ED7100"><rect width="100" height="100" rx="6"/><path class="ico" d="M50 18 L77.7 34 L77.7 66 L50 82 L22.3 66 L22.3 34 Z"/><path class="ico" style="stroke-width:4" d="M41 34 V66 M62 34 L42 51 L63 66"/></g></symbol>
+<symbol id="aws-ecs" viewBox="0 0 100 100"><g fill="#ED7100"><rect width="100" height="100" rx="6"/><path class="ico" d="M50 18 L77.7 34 L77.7 66 L50 82 L22.3 66 L22.3 34 Z"/><path class="ico" d="M34 41 L50 32 L66 41 L66 60 L50 69 L34 60 Z M34 41 L50 50 L66 41 M50 50 L50 69"/></g></symbol>
+<symbol id="aws-lambda" viewBox="0 0 100 100"><g fill="#ED7100"><rect width="100" height="100" rx="6"/><path class="ico" style="stroke-width:5" d="M30 24 H44 L66 70 H74 M48 42 L28 76"/></g></symbol>
+<symbol id="aws-elb" viewBox="0 0 100 100"><g fill="#8C4FFF"><circle cx="50" cy="50" r="50"/><circle class="ico" cx="50" cy="50" r="10"/><path class="ico" d="M40 50 H26 M57 43 L68 32 M60 50 H74 M57 57 L68 68"/><circle cx="70" cy="30" r="3.5" fill="#fff"/><circle cx="76" cy="50" r="3.5" fill="#fff"/><circle cx="70" cy="70" r="3.5" fill="#fff"/></g></symbol>
+<symbol id="aws-nat" viewBox="0 0 100 100"><g fill="#8C4FFF"><circle cx="50" cy="50" r="50"/><path class="ico" d="M30 42 H64 M56 34 L64 42 L56 50 M70 58 H36 M44 50 L36 58 L44 66"/></g></symbol>
+<symbol id="aws-aurora" viewBox="0 0 100 100"><g fill="#C925D1"><rect width="100" height="100" rx="6"/><ellipse class="ico" cx="50" cy="38" rx="17" ry="6"/><path class="ico" d="M33 38 V62 A17 6 0 0 0 67 62 V38 M33 50 A17 6 0 0 0 67 50"/><path class="ico" d="M14 24 L24 14 M14 14 H23 M14 14 V23 M86 14 L76 24 M77 14 H86 M86 14 V23"/></g></symbol>
+<symbol id="aws-cache" viewBox="0 0 100 100"><g fill="#C925D1"><rect width="100" height="100" rx="6"/><ellipse class="ico" cx="50" cy="34" rx="17" ry="6"/><path class="ico" d="M33 34 V66 A17 6 0 0 0 67 66 V34"/><path class="ico" d="M54 42 L44 56 H52 L46 70"/></g></symbol>
+<symbol id="aws-secrets" viewBox="0 0 100 100"><g fill="#DD344C"><rect width="100" height="100" rx="6"/><circle class="ico" style="stroke-width:4" cx="38" cy="50" r="12"/><path class="ico" style="stroke-width:4" d="M50 50 H76 M68 50 V60 M60 50 V58"/></g></symbol>
+<symbol id="aws-s3" viewBox="0 0 100 100"><g fill="#7AA116"><rect width="100" height="100" rx="6"/><path class="ico" d="M28 30 H72 L66 74 H34 Z"/><ellipse class="ico" cx="50" cy="30" rx="22" ry="7"/></g></symbol>
+</defs>
+<g class="icon" transform="translate(72 64) scale(.48)"><path d="M12 72 A20 20 0 0 1 16 38 A26 26 0 0 1 64 26 A22 22 0 0 1 90 54 A18 18 0 0 1 84 72 Z" fill="#7D8590" fill-opacity=".12" stroke="#7D8590" stroke-width="5" stroke-linejoin="round"/><path d="M34 54 H70 M62 47 L70 54 L62 61" fill="none" stroke="#7D8590" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect class="card" x="16" y="128" width="160" height="48" rx="6"/>
+<text x="96" y="147.5" text-anchor="middle" class="name">Cloudflare</text>
+<text x="96" y="163.5" text-anchor="middle" class="detail">WAF · DNS · TLS</text>
+<rect x="216" y="16" width="768" height="432" rx="4" fill="#E7157B" fill-opacity="0.03" stroke="#E7157B" stroke-width="1.6" stroke-dasharray="8 5"/>
+<g class="icon" transform="translate(216 16) scale(.75)"><rect width="32" height="32" fill="#E7157B"/><path d="M7 24 h18 v-11 l-9 -6 l-9 6 z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="17" width="6" height="7" fill="#fff"/></g>
+<text x="248" y="33" class="grp" fill="#E7157B">AWS account: &lt;realm&gt;-&lt;env&gt;</text>
+<rect x="232" y="56" width="736" height="376" rx="4" fill="#8C4FFF" fill-opacity="0.04" stroke="#8C4FFF" stroke-width="1.6"/>
+<g class="icon" transform="translate(232 56) scale(.75)"><rect width="32" height="32" fill="#8C4FFF"/><path d="M6 22 a5 5 0 0 1 1 -9 a7 7 0 0 1 13 -2 a5 5 0 0 1 6 6 a4 4 0 0 1 -1 5 z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="264" y="73" class="grp" fill="#8C4FFF">VPC 10.x.0.0/16</text>
+<rect x="248" y="96" width="704" height="96" rx="4" fill="#7AA116" fill-opacity="0.1" stroke="#7AA116" stroke-width="1.6"/>
+<g class="icon" transform="translate(248 96) scale(.75)"><rect width="32" height="32" fill="#7AA116"/><rect x="9" y="15" width="14" height="10" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 15 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#fff" stroke-width="2"/></g>
+<text x="280" y="113" class="grp" fill="#7AA116">Public subnet: loadbalancer tier</text>
+<rect x="248" y="208" width="704" height="96" rx="4" fill="#00A4A6" fill-opacity="0.08" stroke="#00A4A6" stroke-width="1.6"/>
+<g class="icon" transform="translate(248 208) scale(.75)"><rect width="32" height="32" fill="#00A4A6"/><rect x="9" y="15" width="14" height="10" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 15 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#fff" stroke-width="2"/></g>
+<text x="280" y="225" class="grp" fill="#00A4A6">Private subnet: service tier</text>
+<rect x="248" y="320" width="704" height="96" rx="4" fill="#00A4A6" fill-opacity="0.08" stroke="#00A4A6" stroke-width="1.6"/>
+<g class="icon" transform="translate(248 320) scale(.75)"><rect width="32" height="32" fill="#00A4A6"/><rect x="9" y="15" width="14" height="10" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 15 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#fff" stroke-width="2"/></g>
+<text x="280" y="337" class="grp" fill="#00A4A6">Private subnet: data tier</text>
+<use href="#aws-elb" x="496" y="128" width="48" height="48"/>
+<rect class="card" x="560" y="128" width="144" height="48" rx="6"/>
+<text x="572" y="147.5" class="name">Shared ALB</text>
+<text x="572" y="163.5" class="detail">one rule per app</text>
+<use href="#aws-nat" x="728" y="128" width="48" height="48"/>
+<rect class="card" x="792" y="128" width="144" height="48" rx="6"/>
+<text x="804" y="147.5" class="name">NAT gateway</text>
+<text x="804" y="163.5" class="detail">egress only</text>
+<use href="#aws-secrets" x="264" y="240" width="48" height="48"/>
+<rect class="card" x="328" y="240" width="144" height="48" rx="6"/>
+<text x="340" y="259.5" class="name">Secrets Manager</text>
+<text x="340" y="275.5" class="detail">app/secret_name</text>
+<use href="#aws-eks" x="496" y="240" width="48" height="48"/>
+<rect class="card" x="560" y="240" width="144" height="48" rx="6"/>
+<text x="572" y="259.5" class="name">EKS platform-blue</text>
+<text x="572" y="275.5" class="detail">Flux · Pod Identity</text>
+<use href="#aws-lambda" x="728" y="240" width="48" height="48"/>
+<rect class="card" x="792" y="240" width="144" height="48" rx="6"/>
+<text x="804" y="259.5" class="name">Datadog forwarder</text>
+<text x="804" y="275.5" class="detail">Lambda · logs, metrics</text>
+<use href="#aws-cache" x="264" y="352" width="48" height="48"/>
+<rect class="card" x="328" y="352" width="144" height="48" rx="6"/>
+<text x="340" y="371.5" class="name">ElastiCache Valkey</text>
+<text x="340" y="387.5" class="detail">TLS 1.2</text>
+<use href="#aws-aurora" x="496" y="352" width="48" height="48"/>
+<rect class="card" x="560" y="352" width="144" height="48" rx="6"/>
+<text x="572" y="371.5" class="name">Aurora PostgreSQL</text>
+<text x="572" y="387.5" class="detail">writer · reader</text>
+<use href="#aws-s3" x="728" y="352" width="48" height="48"/>
+<rect class="card" x="792" y="352" width="144" height="48" rx="6"/>
+<text x="804" y="371.5" class="name">S3 buckets</text>
+<text x="804" y="387.5" class="detail">access logs · data</text>
+<path class="path" d="M176 152 H494"/>
+<path class="path" d="M520 176 V238"/>
+<path class="path" d="M520 288 V350"/>
+<path class="flow" d="M496 256 H474"/>
+<path class="flow" d="M496 272 H484 V376 H474"/>
+<path class="flow" d="M680 288 V312 H752 V350"/>
+<path class="flow" d="M752 240 V178"/>
+<path class="path" d="M16 480 H64"/><text x="72" y="484" class="legend">Request path</text>
+<path class="flow" d="M192 480 H240"/><text x="248" y="484" class="legend">Other calls</text>
+<text x="368" y="484" class="legend muted">Public subnets hold load balancers and NAT only. Arrows point from caller to callee.</text>
+</svg>

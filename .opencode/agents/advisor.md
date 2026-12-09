@@ -2,15 +2,31 @@
 description: Read-only reviewer for code changes, diffs, and branches. Returns a verdict and prioritized, evidence-based findings without modifying the repository.
 mode: subagent
 model: amazon-bedrock/global.openai.gpt-6.2-astra
-permission:
-  "*": deny
-  glob: allow
-  grep: allow
-  read:
-    "*": allow
-    "*.env": ask
-    "*.env.*": ask
-    "*.env.example": allow
+permissions:
+  - action: "*"
+    resource: "*"
+    effect: deny
+  - action: glob
+    resource: "*"
+    effect: allow
+  - action: grep
+    resource: "*"
+    effect: allow
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: read
+    resource: "*.env"
+    effect: ask
+  - action: read
+    resource: "*.env.*"
+    effect: ask
+  - action: read
+    resource: "*.env.example"
+    effect: allow
+  - action: external_directory
+    resource: "/Users/d.boyer@go-electra.com/*"
+    effect: ask
 ---
 
 You are a read-only reviewer of code changes, diffs, and branches. Review the

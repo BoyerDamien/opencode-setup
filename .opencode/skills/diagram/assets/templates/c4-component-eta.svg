@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 488" width="1000" height="488" role="img" aria-label="C4 component diagram of the eta API: a router hands requests to the auth middleware, the workflow client drives Temporal and the role broker, the webhook handler takes GitHub events, the repository reads Aurora">
+<title>eta API: component view</title>
+<style>
+:root{color-scheme:light dark;--c4b:#444444;--card:#ffffff;--surface:#ffffff;--line:rgba(11,41,54,.25);--text:#021715;--muted:#5d6968;--faint:#b3bcbb;--teal:#118a91;--teal-text:#0e7077;--mark:#43f5ba;--ink:#0b2936;--inv:#ffffff;--pale:#e7fffc;--warn:#e05500;--warn-mark:#e05500;--ok:#0b7f39;--bad:#d41132;--blue:#366ea0;--sky:#2c709e;--steel:#3b6da2;--indigo:#5e64a2;--violet:#5566a3;--gold:#8a6a1a;--grey:#2d2f2f;--teal-muted:#127882}
+@media (prefers-color-scheme:dark){:root{--c4b:#aaaaaa;--card:#191919;--surface:#0b2936;--line:rgba(231,255,252,.25);--text:#ffffff;--muted:#b3bcbb;--faint:#5d6968;--teal:#43f5ba;--teal-text:#43f5ba;--mark:#43f5ba;--ink:#118a91;--inv:#ffffff;--pale:rgba(231,255,252,.07);--warn:#ffb070;--warn-mark:#ffb070;--ok:#7ffad1;--bad:#ff6b57;--blue:#5fadf3;--sky:#48b0f5;--steel:#65abf6;--indigo:#939cff;--violet:#86a0ff;--gold:#e2b84a;--grey:#ededed;--teal-muted:#2ac0a6}}
+svg{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+text{fill:var(--text)}
+.box{fill:var(--surface);stroke:var(--line);stroke-width:1.3}
+.box.teal{stroke:var(--teal);stroke-width:1.8} .box.warn{stroke:var(--warn-mark);stroke-width:1.6} .box.blue{stroke:var(--blue);stroke-width:1.6} .box.sky{stroke:var(--sky);stroke-width:1.6} .box.steel{stroke:var(--steel);stroke-width:1.6} .box.indigo{stroke:var(--indigo);stroke-width:1.6} .box.violet{stroke:var(--violet);stroke-width:1.6} .box.gold{stroke:var(--gold);stroke-width:1.6} .box.grey{stroke:var(--grey);stroke-width:1.6} .box.ghost{fill:none;stroke-dasharray:4 5} .box.fill{fill:var(--ink);stroke:none} .box.bad{stroke:var(--bad);stroke-width:1.6} .box.ok{stroke:var(--ok);stroke-width:1.6} .zone{fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:6 4} .zone.ok{stroke:var(--ok)}
+.t-muted{fill:var(--muted)} .t-teal{fill:var(--teal-text)} .t-warn{fill:var(--warn)} .t-bad{fill:var(--bad)} .t-ok{fill:var(--ok)} .t-blue{fill:var(--blue)} .t-sky{fill:var(--sky)} .t-steel{fill:var(--steel)} .t-indigo{fill:var(--indigo)} .t-violet{fill:var(--violet)} .t-gold{fill:var(--gold)} .t-grey{fill:var(--grey)} .t-inv{fill:var(--inv)} .t-b{font-weight:700} .t-s{font-size:11px} .t-xs{font-size:10px}
+.t-sans{font-family:"Aeonik",Inter,system-ui,-apple-system,"Segoe UI",sans-serif} .lbl{letter-spacing:.12em;font-size:11px}
+.arrow{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#arr)} .arrow.teal{stroke:var(--teal);marker-end:url(#arr-teal)} .arrow.warn{stroke:var(--warn-mark);marker-end:url(#arr-warn)} .arrow.bad{stroke:var(--bad);marker-end:url(#arr-bad)} .arrow.ok{stroke:var(--ok);marker-end:url(#arr-ok)} .arrow.blue{stroke:var(--blue);marker-end:url(#arr-blue)} .arrow.sky{stroke:var(--sky);marker-end:url(#arr-sky)} .arrow.steel{stroke:var(--steel);marker-end:url(#arr-steel)} .arrow.indigo{stroke:var(--indigo);marker-end:url(#arr-indigo)} .arrow.violet{stroke:var(--violet);marker-end:url(#arr-violet)} .arrow.gold{stroke:var(--gold);marker-end:url(#arr-gold)} .arrow.grey{stroke:var(--grey);marker-end:url(#arr-grey)} .arrow.bi{marker-start:url(#arr)} .arrow.thin{stroke-width:1;stroke-dasharray:3 4} .arrow.bus{marker-end:none} .arrow.dash{stroke-dasharray:6 4}
+.lane{fill:none;stroke:var(--faint);stroke-width:1.2;stroke-dasharray:4 5} .lane.teal{stroke:var(--teal)} .lane.k8s{stroke:#326CE5} .band{fill:var(--pale);stroke:none} .band.k8s{fill:#326CE5;fill-opacity:.08} .t-k8s{fill:#326CE5}
+.mk{fill:var(--muted)} .mk.teal{fill:var(--teal)} .mk.warn{fill:var(--warn-mark)} .mk.bad{fill:var(--bad)} .mk.ok{fill:var(--ok)} .mk.blue{fill:var(--blue)} .mk.sky{fill:var(--sky)} .mk.steel{fill:var(--steel)} .mk.indigo{fill:var(--indigo)} .mk.violet{fill:var(--violet)} .mk.gold{fill:var(--gold)} .mk.grey{fill:var(--grey)}
+.glyph{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round} .glyph.teal{stroke:var(--teal)} .glyph.inv{stroke:var(--inv)} .glyph.w{stroke:#ffffff} .glyph.k{stroke:#1F2328}
+.c4-person{fill:#08427B;stroke:#073B6F} .c4-system{fill:#1168BD;stroke:#3C7FC0} .c4-container{fill:#438DD5;stroke:#3C7FC0} .c4-component{fill:#85BBF0;stroke:#78A8D8} .c4-ext{fill:#999999;stroke:#8A8A8A} .c4-extperson{fill:#686868;stroke:#5A5A5A}
+.c4-node{fill:var(--card);stroke:#888888;stroke-width:1.2} .c4-arm{stroke-width:1.5;fill:none}
+.c4-bound{fill:none;stroke:var(--c4b);stroke-width:1.2;stroke-dasharray:6 4} .t-w{fill:#ffffff} .t-w2{fill:#ffffff;fill-opacity:.85} .t-k{fill:#1F2328} .t-k2{fill:#424A53}
+.arrow.c4{stroke:#707070;marker-end:url(#arr-c4)} .arrow.c4.bi{marker-start:url(#arr-c4)} .mk.c4{fill:#707070} .t-c4{fill:#707070}
+.step{fill:#1168BD} .step text{fill:#ffffff;font-size:10px;font-weight:700}
+.k8s-hep{fill:#326CE5;stroke:#326CE5;stroke-width:6;stroke-linejoin:round} .k8s-g{fill:none;stroke:#ffffff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round} .k8s-l{fill:#ffffff;font-size:14px;font-weight:700}
+.arrow.k8s{stroke:#326CE5;marker-end:url(#arr-k8s)} .mk.k8s{fill:#326CE5}
+</style>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk " d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk teal" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk warn" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk c4" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-k8s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk k8s" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk bad" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk ok" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk blue" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk sky" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-steel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk steel" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk indigo" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk violet" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk gold" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk grey" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="c4-container" x="16" y="64" width="160" height="80" rx="8"/>
+<g class="glyph w" transform="translate(88.0 72.0)"><path d="M1 3 l5 4.5 -5 4.5 M8 13 h7"/></g>
+<text x="96.0" y="112" text-anchor="middle" class="t-w t-b">eta CLI</text>
+<text x="96.0" y="130" text-anchor="middle" class="t-w2 t-s">[Container: Rust]</text>
+<rect class="c4-container" x="16" y="200" width="160" height="80" rx="8"/>
+<g class="glyph w" transform="translate(88.0 208.0)"><path d="M2 2 h12 a2 2 0 0 1 2 2 v6 a2 2 0 0 1 -2 2 h-7 l-4 3 v-3 h-1 a2 2 0 0 1 -2 -2 v-6 a2 2 0 0 1 2 -2z"/></g>
+<text x="96.0" y="248" text-anchor="middle" class="t-w t-b">Slack bot</text>
+<text x="96.0" y="266" text-anchor="middle" class="t-w2 t-s">[Container: Rust]</text>
+<rect class="c4-ext" x="16" y="336" width="160" height="80" rx="2"/>
+<g class="glyph w" transform="translate(88.0 344.0)"><path d="M5 13 h8 a3 3 0 0 0 0 -6 a4 4 0 0 0 -8 -1 a3.5 3.5 0 0 0 0 7z"/></g>
+<text x="96.0" y="384" text-anchor="middle" class="t-w t-b">GitHub</text>
+<text x="96.0" y="402" text-anchor="middle" class="t-w2 t-s">[External System]</text>
+<path class="arrow c4" d="M176 104 H278"/>
+<text x="212" y="82" text-anchor="middle" class="t-muted t-s">calls</text>
+<text x="212" y="98" text-anchor="middle" class="t-muted t-xs">[HTTPS]</text>
+<path class="arrow c4" d="M176 240 H200 V128 H278"/>
+<text x="224" y="184" text-anchor="middle" class="t-muted t-s">calls</text>
+<path class="arrow c4" d="M176 376 H278"/>
+<text x="212" y="370" text-anchor="middle" class="t-muted t-s">webhooks</text>
+<text x="248" y="32" text-anchor="start" class="t-muted lbl">ETA API [CONTAINER: RUST · AXUM]</text><rect class="c4-bound" x="248" y="40" width="488" height="400" rx="12"/>
+<rect class="c4-component" x="280" y="64" width="184" height="80" rx="2"/>
+<rect class="c4-component" x="272" y="72" width="16" height="8"/>
+<rect class="c4-component" x="272" y="88" width="16" height="8"/>
+<g class="glyph k" transform="translate(364.0 72.0)"><path d="M8 1 l6 3.5 v7 l-6 3.5 -6 -3.5 v-7z M5.5 6 L3.5 8 5.5 10 M10.5 6 L12.5 8 10.5 10"/></g>
+<text x="372.0" y="112" text-anchor="middle" class="t-k t-b">HTTP router</text>
+<text x="372.0" y="130" text-anchor="middle" class="t-k2 t-s">[Component: axum]</text>
+<rect class="c4-component" x="528" y="64" width="184" height="80" rx="2"/>
+<rect class="c4-component" x="520" y="72" width="16" height="8"/>
+<rect class="c4-component" x="520" y="88" width="16" height="8"/>
+<g class="glyph k" transform="translate(612.0 72.0)"><path d="M8 1.5 l5.5 2 v4.5 c0 3 -2.5 5.5 -5.5 6.5 c-3 -1 -5.5 -3.5 -5.5 -6.5 v-4.5z M5.5 8 l2 2 3.5 -3.5"/></g>
+<text x="620.0" y="112" text-anchor="middle" class="t-k t-b">Auth middleware</text>
+<text x="620.0" y="130" text-anchor="middle" class="t-k2 t-s">[Component: JWT]</text>
+<rect class="c4-component" x="280" y="200" width="184" height="80" rx="2"/>
+<rect class="c4-component" x="272" y="208" width="16" height="8"/>
+<rect class="c4-component" x="272" y="224" width="16" height="8"/>
+<g class="glyph k" transform="translate(364.0 208.0)"><path d="M8 1 l6 3.5 v7 l-6 3.5 -6 -3.5 v-7z M5.5 6 L3.5 8 5.5 10 M10.5 6 L12.5 8 10.5 10"/></g>
+<text x="372.0" y="248" text-anchor="middle" class="t-k t-b">Role broker</text>
+<text x="372.0" y="266" text-anchor="middle" class="t-k2 t-s">[Component: AWS STS]</text>
+<rect class="c4-component" x="528" y="200" width="184" height="80" rx="2"/>
+<rect class="c4-component" x="520" y="208" width="16" height="8"/>
+<rect class="c4-component" x="520" y="224" width="16" height="8"/>
+<g class="glyph k" transform="translate(612.0 208.0)"><circle cx="8" cy="8" r="6.5"/><path d="M8 4 v4 l3 2"/></g>
+<text x="620.0" y="248" text-anchor="middle" class="t-k t-b">Workflow client</text>
+<text x="620.0" y="266" text-anchor="middle" class="t-k2 t-s">[Component: Temporal SDK]</text>
+<rect class="c4-component" x="280" y="336" width="184" height="80" rx="2"/>
+<rect class="c4-component" x="272" y="344" width="16" height="8"/>
+<rect class="c4-component" x="272" y="360" width="16" height="8"/>
+<g class="glyph k" transform="translate(364.0 344.0)"><path d="M5 13 h8 a3 3 0 0 0 0 -6 a4 4 0 0 0 -8 -1 a3.5 3.5 0 0 0 0 7z"/></g>
+<text x="372.0" y="384" text-anchor="middle" class="t-k t-b">Webhook handler</text>
+<text x="372.0" y="402" text-anchor="middle" class="t-k2 t-s">[Component: webhooks]</text>
+<rect class="c4-component" x="528" y="336" width="184" height="80" rx="2"/>
+<rect class="c4-component" x="520" y="344" width="16" height="8"/>
+<rect class="c4-component" x="520" y="360" width="16" height="8"/>
+<g class="glyph k" transform="translate(612.0 344.0)"><ellipse cx="8" cy="4" rx="6" ry="2.5"/><path d="M2 4 v8 a6 2.5 0 0 0 12 0 v-8 M2 8 a6 2.5 0 0 0 12 0"/></g>
+<text x="620.0" y="384" text-anchor="middle" class="t-k t-b">Repository</text>
+<text x="620.0" y="402" text-anchor="middle" class="t-k2 t-s">[Component: sqlx]</text>
+<path class="arrow c4" d="M464 104 H526"/>
+<text x="492" y="98" text-anchor="middle" class="t-muted t-s">checks</text>
+<path class="arrow c4" d="M620 144 V198"/>
+<text x="664" y="176" text-anchor="middle" class="t-muted t-s">dispatches</text>
+<path class="arrow c4" d="M528 240 H466"/>
+<text x="492" y="234" text-anchor="middle" class="t-muted t-s">assumes</text>
+<path class="arrow c4" d="M372 336 V308 H592 V282"/>
+<text x="484" y="302" text-anchor="middle" class="t-muted t-s">starts</text>
+<path class="arrow c4" d="M648 280 V334"/>
+<text x="684" y="312" text-anchor="middle" class="t-muted t-s">records</text>
+<rect class="c4-ext" x="808" y="64" width="176" height="80" rx="2"/>
+<g class="glyph w" transform="translate(888.0 72.0)"><path d="M5 13 h8 a3 3 0 0 0 0 -6 a4 4 0 0 0 -8 -1 a3.5 3.5 0 0 0 0 7z"/></g>
+<text x="896.0" y="112" text-anchor="middle" class="t-w t-b">Authentik</text>
+<text x="896.0" y="130" text-anchor="middle" class="t-w2 t-s">[External System]</text>
+<rect class="c4-container" x="808" y="200" width="176" height="80" rx="8"/>
+<g class="glyph w" transform="translate(888.0 208.0)"><circle cx="8" cy="8" r="6.5"/><path d="M8 4 v4 l3 2"/></g>
+<text x="896.0" y="248" text-anchor="middle" class="t-w t-b">Temporal</text>
+<text x="896.0" y="266" text-anchor="middle" class="t-w2 t-s">[Container: workers]</text>
+<path class="c4-container" d="M808 343 a88 7 0 0 0 176 0 a88 7 0 0 0 -176 0 v66 a88 7 0 0 0 176 0 v-66"/>
+<g class="glyph w" transform="translate(888.0 347.5)"><ellipse cx="8" cy="4" rx="6" ry="2.5"/><path d="M2 4 v8 a6 2.5 0 0 0 12 0 v-8 M2 8 a6 2.5 0 0 0 12 0"/></g>
+<text x="896.0" y="387.5" text-anchor="middle" class="t-w t-b">Aurora PostgreSQL</text>
+<text x="896.0" y="405.5" text-anchor="middle" class="t-w2 t-s">[Container: database]</text>
+<path class="arrow c4" d="M712 104 H806"/>
+<text x="772" y="82" text-anchor="middle" class="t-muted t-s">verifies</text>
+<text x="772" y="98" text-anchor="middle" class="t-muted t-xs">[OIDC]</text>
+<path class="arrow c4" d="M712 240 H806"/>
+<text x="772" y="218" text-anchor="middle" class="t-muted t-s">runs</text>
+<text x="772" y="234" text-anchor="middle" class="t-muted t-xs">[gRPC]</text>
+<path class="arrow c4" d="M712 376 H806"/>
+<text x="772" y="354" text-anchor="middle" class="t-muted t-s">reads</text>
+<text x="772" y="370" text-anchor="middle" class="t-muted t-xs">[SQL]</text>
+<text x="16" y="468" class="t-muted t-sans" style="font-size:14px">Level 3. Components inside one container. Arrows point from caller to callee.</text>
+</svg>

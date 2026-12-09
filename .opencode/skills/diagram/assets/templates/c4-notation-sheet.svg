@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 784" width="1000" height="784" role="img" aria-label="C4 notation sheet: every element shape, the color per abstraction level, the text parts of an element, boundary styles, deployment nodes and relationship styles">
+<title>C4 notation sheet</title>
+<style>
+:root{color-scheme:light dark;--c4b:#444444;--card:#ffffff;--surface:#ffffff;--line:rgba(11,41,54,.25);--text:#021715;--muted:#5d6968;--faint:#b3bcbb;--teal:#118a91;--teal-text:#0e7077;--mark:#43f5ba;--ink:#0b2936;--inv:#ffffff;--pale:#e7fffc;--warn:#e05500;--warn-mark:#e05500;--ok:#0b7f39;--bad:#d41132;--blue:#366ea0;--sky:#2c709e;--steel:#3b6da2;--indigo:#5e64a2;--violet:#5566a3;--gold:#8a6a1a;--grey:#2d2f2f;--teal-muted:#127882}
+@media (prefers-color-scheme:dark){:root{--c4b:#aaaaaa;--card:#191919;--surface:#0b2936;--line:rgba(231,255,252,.25);--text:#ffffff;--muted:#b3bcbb;--faint:#5d6968;--teal:#43f5ba;--teal-text:#43f5ba;--mark:#43f5ba;--ink:#118a91;--inv:#ffffff;--pale:rgba(231,255,252,.07);--warn:#ffb070;--warn-mark:#ffb070;--ok:#7ffad1;--bad:#ff6b57;--blue:#5fadf3;--sky:#48b0f5;--steel:#65abf6;--indigo:#939cff;--violet:#86a0ff;--gold:#e2b84a;--grey:#ededed;--teal-muted:#2ac0a6}}
+svg{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+text{fill:var(--text)}
+.box{fill:var(--surface);stroke:var(--line);stroke-width:1.3}
+.box.teal{stroke:var(--teal);stroke-width:1.8} .box.warn{stroke:var(--warn-mark);stroke-width:1.6} .box.blue{stroke:var(--blue);stroke-width:1.6} .box.sky{stroke:var(--sky);stroke-width:1.6} .box.steel{stroke:var(--steel);stroke-width:1.6} .box.indigo{stroke:var(--indigo);stroke-width:1.6} .box.violet{stroke:var(--violet);stroke-width:1.6} .box.gold{stroke:var(--gold);stroke-width:1.6} .box.grey{stroke:var(--grey);stroke-width:1.6} .box.ghost{fill:none;stroke-dasharray:4 5} .box.fill{fill:var(--ink);stroke:none} .box.bad{stroke:var(--bad);stroke-width:1.6} .box.ok{stroke:var(--ok);stroke-width:1.6} .zone{fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:6 4} .zone.ok{stroke:var(--ok)}
+.t-muted{fill:var(--muted)} .t-teal{fill:var(--teal-text)} .t-warn{fill:var(--warn)} .t-bad{fill:var(--bad)} .t-ok{fill:var(--ok)} .t-blue{fill:var(--blue)} .t-sky{fill:var(--sky)} .t-steel{fill:var(--steel)} .t-indigo{fill:var(--indigo)} .t-violet{fill:var(--violet)} .t-gold{fill:var(--gold)} .t-grey{fill:var(--grey)} .t-inv{fill:var(--inv)} .t-b{font-weight:700} .t-s{font-size:11px} .t-xs{font-size:10px}
+.t-sans{font-family:"Aeonik",Inter,system-ui,-apple-system,"Segoe UI",sans-serif} .lbl{letter-spacing:.12em;font-size:11px}
+.arrow{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#arr)} .arrow.teal{stroke:var(--teal);marker-end:url(#arr-teal)} .arrow.warn{stroke:var(--warn-mark);marker-end:url(#arr-warn)} .arrow.bad{stroke:var(--bad);marker-end:url(#arr-bad)} .arrow.ok{stroke:var(--ok);marker-end:url(#arr-ok)} .arrow.blue{stroke:var(--blue);marker-end:url(#arr-blue)} .arrow.sky{stroke:var(--sky);marker-end:url(#arr-sky)} .arrow.steel{stroke:var(--steel);marker-end:url(#arr-steel)} .arrow.indigo{stroke:var(--indigo);marker-end:url(#arr-indigo)} .arrow.violet{stroke:var(--violet);marker-end:url(#arr-violet)} .arrow.gold{stroke:var(--gold);marker-end:url(#arr-gold)} .arrow.grey{stroke:var(--grey);marker-end:url(#arr-grey)} .arrow.bi{marker-start:url(#arr)} .arrow.thin{stroke-width:1;stroke-dasharray:3 4} .arrow.bus{marker-end:none} .arrow.dash{stroke-dasharray:6 4}
+.lane{fill:none;stroke:var(--faint);stroke-width:1.2;stroke-dasharray:4 5} .lane.teal{stroke:var(--teal)} .lane.k8s{stroke:#326CE5} .band{fill:var(--pale);stroke:none} .band.k8s{fill:#326CE5;fill-opacity:.08} .t-k8s{fill:#326CE5}
+.mk{fill:var(--muted)} .mk.teal{fill:var(--teal)} .mk.warn{fill:var(--warn-mark)} .mk.bad{fill:var(--bad)} .mk.ok{fill:var(--ok)} .mk.blue{fill:var(--blue)} .mk.sky{fill:var(--sky)} .mk.steel{fill:var(--steel)} .mk.indigo{fill:var(--indigo)} .mk.violet{fill:var(--violet)} .mk.gold{fill:var(--gold)} .mk.grey{fill:var(--grey)}
+.glyph{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round} .glyph.teal{stroke:var(--teal)} .glyph.inv{stroke:var(--inv)} .glyph.w{stroke:#ffffff} .glyph.k{stroke:#1F2328}
+.c4-person{fill:#08427B;stroke:#073B6F} .c4-system{fill:#1168BD;stroke:#3C7FC0} .c4-container{fill:#438DD5;stroke:#3C7FC0} .c4-component{fill:#85BBF0;stroke:#78A8D8} .c4-ext{fill:#999999;stroke:#8A8A8A} .c4-extperson{fill:#686868;stroke:#5A5A5A}
+.c4-node{fill:var(--card);stroke:#888888;stroke-width:1.2} .c4-arm{stroke-width:1.5;fill:none}
+.c4-bound{fill:none;stroke:var(--c4b);stroke-width:1.2;stroke-dasharray:6 4} .t-w{fill:#ffffff} .t-w2{fill:#ffffff;fill-opacity:.85} .t-k{fill:#1F2328} .t-k2{fill:#424A53}
+.arrow.c4{stroke:#707070;marker-end:url(#arr-c4)} .arrow.c4.bi{marker-start:url(#arr-c4)} .mk.c4{fill:#707070} .t-c4{fill:#707070}
+.step{fill:#1168BD} .step text{fill:#ffffff;font-size:10px;font-weight:700}
+.k8s-hep{fill:#326CE5;stroke:#326CE5;stroke-width:6;stroke-linejoin:round} .k8s-g{fill:none;stroke:#ffffff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round} .k8s-l{fill:#ffffff;font-size:14px;font-weight:700}
+.arrow.k8s{stroke:#326CE5;marker-end:url(#arr-k8s)} .mk.k8s{fill:#326CE5}
+</style>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk " d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk teal" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk warn" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk c4" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-k8s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk k8s" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk bad" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk ok" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk blue" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk sky" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-steel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk steel" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk indigo" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk violet" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk gold" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk grey" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text x="16" y="32" class="t-muted lbl">ELEMENT SHAPES · STRUCTURIZR SET</text>
+<circle class="c4-person" cx="80" cy="75" r="27"/>
+<rect class="c4-person" x="16" y="96" width="128" height="72" rx="20"/>
+<path class="c4-arm" stroke="#073B6F" d="M40 132 V168 M120 132 V168"/>
+<text x="80" y="126.5" text-anchor="middle" class="t-w t-b">Person</text>
+<text x="80" y="144.5" text-anchor="middle" class="t-w2 t-s">[Person]</text>
+<rect class="c4-person" x="216" y="48" width="64" height="48" rx="9"/>
+<rect class="c4-person" x="208" y="64" width="80" height="8" rx="4"/>
+<rect class="c4-person" x="184" y="96" width="128" height="72" rx="9"/>
+<path class="c4-arm" stroke="#073B6F" d="M208 132 V168 M288 132 V168"/>
+<text x="248" y="126.5" text-anchor="middle" class="t-w t-b">Robot</text>
+<text x="248" y="144.5" text-anchor="middle" class="t-w2 t-s">[Person · bot]</text>
+<rect class="c4-system" x="352" y="48" width="128" height="120" rx="2"/>
+<g class="glyph w" transform="translate(408.0 76.0)"><rect x="2" y="2" width="12" height="12" rx="1"/></g>
+<text x="416.0" y="116" text-anchor="middle" class="t-w t-b">Box</text>
+<text x="416.0" y="134" text-anchor="middle" class="t-w2 t-s">[System]</text>
+<rect class="c4-container" x="520" y="48" width="128" height="120" rx="8"/>
+<g class="glyph w" transform="translate(576.0 76.0)"><rect x="2" y="2" width="12" height="12" rx="1"/></g>
+<text x="584.0" y="116" text-anchor="middle" class="t-w t-b">Rounded box</text>
+<text x="584.0" y="134" text-anchor="middle" class="t-w2 t-s">[Container]</text>
+<rect class="c4-component" x="696" y="48" width="120" height="120" rx="2"/>
+<rect class="c4-component" x="688" y="56" width="16" height="8"/>
+<rect class="c4-component" x="688" y="72" width="16" height="8"/>
+<g class="glyph k" transform="translate(748.0 76.0)"><rect x="2" y="2" width="12" height="12" rx="1"/></g>
+<text x="756.0" y="116" text-anchor="middle" class="t-k t-b">Component</text>
+<text x="756.0" y="134" text-anchor="middle" class="t-k2 t-s">[Component]</text>
+<path class="c4-container" d="M856 59 a64 11 0 0 0 128 0 a64 11 0 0 0 -128 0 v98 a64 11 0 0 0 128 0 v-98"/>
+<g class="glyph w" transform="translate(912.0 81.5)"><rect x="2" y="2" width="12" height="12" rx="1"/></g>
+<text x="920.0" y="121.5" text-anchor="middle" class="t-w t-b">Cylinder</text>
+<text x="920.0" y="139.5" text-anchor="middle" class="t-w2 t-s">[database]</text>
+<path class="c4-container" d="M22 208 a6 52 0 0 1 0 104 a6 52 0 0 1 0 -104 h116 a6 52 0 0 1 0 104 h-116"/>
+<g class="glyph w" transform="translate(72.0 228.0)"><rect x="2" y="2" width="12" height="12" rx="1"/></g>
+<text x="80.0" y="268" text-anchor="middle" class="t-w t-b">Pipe</text>
+<text x="80.0" y="286" text-anchor="middle" class="t-w2 t-s">[queue]</text>
+<polygon class="c4-container" points="210,208 286,208 312,260 286,312 210,312 184,260"/>
+<g class="glyph w" transform="translate(240.0 228.0)"><rect x="2" y="2" width="12" height="12" rx="1"/></g>
+<text x="248.0" y="268" text-anchor="middle" class="t-w t-b">Hexagon</text>
+<text x="248.0" y="286" text-anchor="middle" class="t-w2 t-s">[service]</text>
+<rect class="c4-container" x="360" y="208" width="40" height="24" rx="6"/>
+<rect class="c4-container" x="352" y="224" width="128" height="88" rx="4"/>
+<g class="glyph w" transform="translate(408.0 236.0)"><rect x="2" y="2" width="12" height="12" rx="1"/></g>
+<text x="416.0" y="276" text-anchor="middle" class="t-w t-b">Folder</text>
+<text x="416.0" y="294" text-anchor="middle" class="t-w2 t-s">[file store]</text>
+<rect class="c4-container" x="520" y="208" width="128" height="104" rx="6"/>
+<rect x="520" y="208" width="128" height="24" rx="6" fill="#000" fill-opacity=".18"/>
+<circle cx="532" cy="220" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="544" cy="220" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="556" cy="220" r="3.5" fill="#fff" fill-opacity=".7"/>
+<rect x="568" y="215" width="72" height="10" rx="3" fill="#fff" fill-opacity=".3"/>
+<g class="glyph w" transform="translate(576.0 240.0)"><rect x="2" y="2" width="12" height="12" rx="1"/></g>
+<text x="584.0" y="280" text-anchor="middle" class="t-w t-b">Web browser</text>
+<text x="584.0" y="298" text-anchor="middle" class="t-w2 t-s">[Container: SPA]</text>
+<rect class="c4-container" x="688" y="208" width="128" height="104" rx="12"/>
+<rect x="736" y="216" width="32" height="4" rx="2" fill="#fff" fill-opacity=".6"/>
+<circle cx="752" cy="300" r="6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>
+<g class="glyph w" transform="translate(744.0 220.0)"><rect x="2" y="2" width="12" height="12" rx="1"/></g>
+<text x="752.0" y="260" text-anchor="middle" class="t-w t-b">Mobile app</text>
+<text x="752.0" y="278" text-anchor="middle" class="t-w2 t-s">[Container: iOS]</text>
+<ellipse class="c4-system" cx="920" cy="260" rx="64" ry="52"/>
+<g class="glyph w" transform="translate(912.0 228.0)"><rect x="2" y="2" width="12" height="12" rx="1"/></g>
+<text x="920.0" y="268" text-anchor="middle" class="t-w t-b">Ellipse</text>
+<text x="920.0" y="286" text-anchor="middle" class="t-w2 t-s">[System]</text>
+<circle class="c4-system" cx="80" cy="404" r="52"/>
+<text x="80.0" y="399" text-anchor="middle" class="t-w t-b">Circle</text>
+<text x="80.0" y="417" text-anchor="middle" class="t-w2 t-s">[System]</text>
+<polygon class="c4-system" points="248,352 312,404 248,456 184,404"/>
+<text x="248.0" y="399" text-anchor="middle" class="t-w t-b">Diamond</text>
+<text x="248.0" y="417" text-anchor="middle" class="t-w2 t-s">[decision]</text>
+<rect class="c4-ext" x="352" y="352" width="128" height="104" rx="2"/>
+<g class="glyph w" transform="translate(408.0 372.0)"><rect x="2" y="2" width="12" height="12" rx="1"/></g>
+<text x="416.0" y="412" text-anchor="middle" class="t-w t-b">External</text>
+<text x="416.0" y="430" text-anchor="middle" class="t-w2 t-s">[External]</text>
+<circle class="c4-extperson" cx="584" cy="363" r="27"/>
+<rect class="c4-extperson" x="520" y="384" width="128" height="72" rx="20"/>
+<path class="c4-arm" stroke="#5A5A5A" d="M544 420 V456 M624 420 V456"/>
+<text x="584" y="414.5" text-anchor="middle" class="t-w t-b">External</text>
+<text x="584" y="432.5" text-anchor="middle" class="t-w2 t-s">[Person]</text>
+<text x="688" y="344" class="t-muted lbl">TEXT PARTS, TOP TO BOTTOM</text>
+<rect class="c4-container" x="688" y="352" width="296" height="104" rx="8"/>
+<g class="glyph w" transform="translate(828.0 360.0)"><rect x="2" y="2" width="12" height="12" rx="1"/></g>
+<text x="836.0" y="400" text-anchor="middle" class="t-w t-b">Name</text>
+<text x="836.0" y="418" text-anchor="middle" class="t-w2 t-s">[Container: Technology]</text>
+<text x="836.0" y="440" text-anchor="middle" class="t-w2 t-s">Description: what it does</text>
+<text x="16" y="496" text-anchor="start" class="t-muted lbl">ENTERPRISE · SYSTEM · CONTAINER [DASHED]</text><rect class="c4-bound" x="16" y="504" width="320" height="128" rx="12"/>
+<rect class="c4-system" x="40" y="528" width="120" height="80" rx="2"/>
+<text x="100.0" y="563" text-anchor="middle" class="t-w t-b">Inside</text>
+<text x="100.0" y="581" text-anchor="middle" class="t-w2 t-s">[System]</text>
+<rect class="c4-container" x="192" y="528" width="120" height="80" rx="8"/>
+<text x="252.0" y="563" text-anchor="middle" class="t-w t-b">Inside</text>
+<text x="252.0" y="581" text-anchor="middle" class="t-w2 t-s">[Container]</text>
+<rect class="c4-node" x="376" y="504" width="288" height="208" rx="4"/>
+<text x="392" y="528" class="t-b">Deployment node</text>
+<text x="392" y="544" class="t-muted t-s">[Deployment Node: technology]</text>
+<text x="648" y="528" text-anchor="end" class="t-muted t-b">x3</text>
+<rect class="c4-node" x="392" y="560" width="256" height="136" rx="4"/>
+<text x="408" y="584" class="t-b">Nested node</text>
+<text x="408" y="600" class="t-muted t-s">[Deployment Node: pod]</text>
+<rect class="c4-container" x="408" y="616" width="224" height="64" rx="8"/>
+<text x="520.0" y="643" text-anchor="middle" class="t-w t-b">Instance</text>
+<text x="520.0" y="661" text-anchor="middle" class="t-w2 t-s">[Container]</text>
+<text x="704" y="496" class="t-muted lbl">RELATIONSHIPS</text>
+<path class="arrow c4" d="M704 552 H982"/>
+<text x="844" y="530" text-anchor="middle" class="t-muted t-s">synchronous call</text>
+<text x="844" y="546" text-anchor="middle" class="t-muted t-xs">[HTTPS · JSON]</text>
+<path class="arrow c4 dash" d="M704 608 H982"/>
+<text x="844" y="586" text-anchor="middle" class="t-muted t-s">asynchronous message</text>
+<text x="844" y="602" text-anchor="middle" class="t-muted t-xs">[NATS]</text>
+<path class="arrow c4 bi" d="M704 656 H982"/>
+<text x="844" y="650" text-anchor="middle" class="t-muted t-s">bidirectional</text>
+<path class="arrow c4" d="M704 704 H982"/>
+<text x="844" y="698" text-anchor="middle" class="t-muted t-s">dynamic step</text>
+<g class="step"><circle cx="788.4" cy="694" r="8"/><text x="788.4" y="697.5" text-anchor="middle">1</text></g>
+<text x="16" y="740" class="t-muted t-sans" style="font-size:14px">Colors by level: person #08427B · system #1168BD · container #438DD5 · component #85BBF0 · external #999999.</text>
+<text x="16" y="764" class="t-muted t-sans" style="font-size:14px">Notation sheet. Shapes follow Structurizr, the icon sits above the name as in C4-PlantUML. Arrows point from caller to callee.</text>
+</svg>

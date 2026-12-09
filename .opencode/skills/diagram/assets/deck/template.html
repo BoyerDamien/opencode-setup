@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electra deck template</title>
+<style>
+/* One slide per viewport, vertical snap, 8 px grid. Colors are Electra palette rows only. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --deck-surface:#e7fffc; --line:rgba(11,41,54,.25);
+  --text:#021715; --muted:#5d6968; --faint:#b3bcbb;
+  --teal-text:#0e7077; --teal:#118a91; --code-mark:#43f5ba; --deck-ink:#0b2936; --deck-pale:#e7fffc;
+  --warn:#e05500; --warn-mark:#e05500; --ok:#0b7f39; --bad:#d41132; --blue:#366ea0;
+  --code-bg:#0b2936; --code-fg:#e7fffc; --code-muted:#b3bcbb; --code-bad:#ff6b57; --code-warn:#ffb070;
+  --sans:"Aeonik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#191919; --deck-surface:#0b2936; --line:rgba(231,255,252,.25);
+    --text:#ffffff; --muted:#b3bcbb; --faint:#5d6968;
+    --teal-text:#43f5ba; --teal:#43f5ba; --deck-ink:#e7fffc; --deck-pale:#0b2936;
+    --warn:#ffb070; --warn-mark:#ffb070; --ok:#7ffad1; --bad:#ff6b57; --blue:#5fadf3;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#191919; --deck-surface:#0b2936; --line:rgba(231,255,252,.25);
+  --text:#ffffff; --muted:#b3bcbb; --faint:#5d6968;
+  --teal-text:#43f5ba; --teal:#43f5ba; --deck-ink:#e7fffc; --deck-pale:#0b2936;
+  --warn:#ffb070; --warn-mark:#ffb070; --ok:#7ffad1; --bad:#ff6b57; --blue:#5fadf3;
+}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:18px;line-height:1.5}
+*{box-sizing:border-box}
+.deck{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){.deck{scroll-behavior:auto}}
+.slide{min-height:100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:32px;padding:clamp(24px,6vh,72px) clamp(16px,8vw,144px);position:relative}
+.slide.part{border-left:8px solid var(--teal);padding-left:calc(clamp(16px,8vw,144px) - 8px)}
+.slide.part > p:not(.eyebrow){color:var(--teal-text)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+.eyebrow.warn{color:var(--warn)}
+.eyebrow.teal{color:var(--teal-text)}
+h1{font-size:clamp(40px,7vw,92px);line-height:1;margin:0;font-weight:500;letter-spacing:-.025em;text-wrap:balance;max-width:16ch}
+h2{font-size:clamp(28px,4.4vw,58px);line-height:1.08;margin:0;font-weight:500;letter-spacing:-.02em;text-wrap:balance;max-width:22ch}
+h1 em,h2 em,em.t{font-style:normal;color:var(--teal-text)}
+.warn-t{color:var(--warn)}
+.ok-t{color:var(--teal-text)}
+.th-dark{display:none}
+:root[data-theme="dark"] .th-dark{display:inline}:root[data-theme="dark"] .th-light{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-dark{display:inline}:root:not([data-theme="light"]) .th-light{display:none}}
+p{margin:0;max-width:58ch;font-size:clamp(18px,1.6vw,24px);color:var(--muted)}
+p.lead{color:var(--text)}
+ul,ol{margin:0;padding-left:1.1em;max-width:62ch;font-size:clamp(17px,1.5vw,23px)}
+li{margin:8px 0}
+li::marker{color:var(--faint)}
+ul.lead-list{list-style:none;padding-left:0;color:var(--text);font-size:clamp(20px,1.9vw,28px)}
+ul.lead-list li{margin:8px 0}
+ul.lead-list li::before{content:"›";color:var(--teal-text);font-family:var(--mono);margin-right:.6em}
+ul.sub{list-style:none;padding-left:.4em;margin:8px 0 0;font-size:.92em;color:var(--muted)}
+ul.sub li{margin:8px 0}
+ul.sub li::before{content:"›";color:var(--faint);font-family:var(--mono);margin-right:.6em}
+ol.agenda{font-size:clamp(22px,2.4vw,34px);line-height:1.3}
+ol.agenda li{margin:8px 0}
+.emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;margin-right:.45em;font-style:normal;letter-spacing:0}
+.eyebrow .emo{font-size:14px}
+code{font-family:var(--mono);font-size:.88em}
+code.eta{color:var(--teal-text);font-weight:700;font-family:var(--mono);font-size:.82em;letter-spacing:-.02em}
+pre{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:8px;padding:24px;overflow-x:auto;font-family:var(--mono);font-size:clamp(13px,1.1vw,16px);line-height:1.5;max-width:100%;min-width:0}
+pre .c,pre .p{color:var(--code-muted)}
+pre .k,pre .ok{color:var(--code-mark)}
+pre .bad{color:var(--code-bad)}
+pre .warn{color:var(--code-warn)}
+.big{font-size:clamp(72px,14vw,180px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--teal-text);font-variant-numeric:tabular-nums;margin:0}
+.quote{font-size:clamp(22px,2.6vw,38px);line-height:1.25;max-width:30ch;color:var(--text);font-weight:400;letter-spacing:-.01em;border-left:4px solid var(--teal);padding-left:24px;margin:0}
+.quote small{display:block;margin-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+blockquote.said{margin:0;border-left:4px solid var(--teal);padding-left:24px}
+blockquote.said.lines{display:flex;flex-direction:column;gap:16px}
+blockquote.said.lines p{color:var(--text);font-size:clamp(18px,1.6vw,24px)}
+.diagram{width:100%;max-width:1000px;overflow-x:auto;min-width:0}
+.diagram svg{display:block;width:100%;height:auto;font-family:var(--mono);font-size:13px}
+.diagram .box{fill:var(--deck-surface);stroke:var(--line);stroke-width:1.3}
+.diagram .box.teal{stroke:var(--teal-text);stroke-width:1.8}
+.diagram .box.fill{fill:var(--deck-ink)}
+.diagram .box.warn{stroke:var(--warn-mark);stroke-width:1.6}
+.diagram .box.ghost{fill:none;stroke:var(--faint);stroke-width:2;stroke-dasharray:0 6;stroke-linecap:round}
+.diagram text{fill:var(--text)}
+.diagram .t-muted{fill:var(--muted)}
+.diagram .t-teal,.diagram .t-ok{fill:var(--teal-text)}
+.diagram .t-warn{fill:var(--warn)}
+.diagram .t-bad{fill:var(--bad)}
+.diagram .t-inv{fill:var(--bg)}
+.diagram .t-b{font-weight:700}
+.diagram .t-sans{font-family:var(--sans)}
+.diagram .lbl{letter-spacing:.12em;font-size:11px}
+.diagram .arrow{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#arr)}
+.diagram .arrow.teal{stroke:var(--teal-text);marker-end:url(#arr-teal)}
+.diagram .arrow.warn{stroke:var(--warn-mark);marker-end:url(#arr-warn)}
+.diagram .arrow.bi{marker-start:url(#arr)}
+.diagram .arrow.thin{stroke-width:1;stroke-dasharray:3 4;marker-end:url(#arr)}
+.diagram .arrow.plain{marker-start:none;marker-end:none}
+.diagram .lane{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:0 6;stroke-linecap:round}
+.diagram .band{fill:var(--deck-pale);stroke:none}
+.mk{fill:var(--muted)} .mk.teal{fill:var(--teal-text)} .mk.warn{fill:var(--warn-mark)}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,256px),1fr));max-width:1100px}
+.cards > div{background:var(--deck-surface);border:1px solid var(--line);border-radius:8px;padding:16px 24px;font-size:clamp(15px,1.25vw,19px);min-width:0}
+.cards strong{display:block;margin-bottom:8px;font-weight:700}
+.cards span{color:var(--muted)}
+.cards code{font-size:.82em;color:var(--teal-text)}
+.cards .who{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+.cards.uc{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.cards.uc{grid-template-columns:1fr}}
+.cards.uc > div{display:flex;flex-direction:column}
+.cards.uc > div > code{margin-top:auto;padding-top:16px;display:block;color:var(--text)}
+.cards.uc > div > code::before{content:"›";color:var(--faint);margin-right:.5em}
+.cards.uc > div > code .bin{color:var(--teal);font-weight:700}
+.cards.quotes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards.quotes > blockquote::before{content:'"';display:block;font-size:3em;line-height:.9;height:.5em;color:var(--teal);font-weight:700}
+.cards.quotes > blockquote::after{content:'"'}
+.cards.quotes > blockquote{margin:0;border-left:4px solid var(--teal);padding:0 0 0 16px;font-size:clamp(16px,1.35vw,21px);line-height:1.35;color:var(--text);min-width:0}
+@media (max-width:1000px){.cards.quotes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cards.quotes{grid-template-columns:1fr}}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:32px;width:100%;max-width:1000px}
+.verdict .emo-list{list-style:none;padding-left:0;margin:0;font-size:clamp(15px,1.3vw,19px);color:var(--text)}
+.verdict .emo-list li{margin:8px 0}
+@media (max-width:640px){.verdict{grid-template-columns:1fr}}
+.split{display:grid;gap:32px;align-items:start;grid-template-columns:1fr}
+@media (min-width:1000px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.split > *{min-width:0}
+.cols{display:grid;gap:24px;grid-template-columns:1fr;max-width:1100px}
+@media (min-width:900px){.cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}.cols.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.col{border-top:4px solid var(--line);padding-top:16px;min-width:0}
+.col.teal{border-top-color:var(--teal)}
+.col.warn{border-top-color:var(--warn-mark)}
+.col h3{margin:0 0 8px;font-size:clamp(18px,1.6vw,24px);font-weight:700}
+.col ul{font-size:clamp(15px,1.25vw,19px);padding-left:1em}
+.col .ex{font-family:var(--mono);font-size:.8em;color:var(--teal-text);display:block;margin:0 0 8px}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:16px 24px;margin:0;max-width:960px;font-size:clamp(16px,1.35vw,21px);align-items:baseline}
+dl.kv dt{font-family:var(--mono);color:var(--teal-text);font-size:.85em}
+dl.kv dd{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,224px),1fr));gap:32px 40px;max-width:1100px}
+.stat{min-width:0}
+.stat b{display:block;font-size:clamp(40px,5vw,72px);line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat b small{font-size:.45em;font-weight:400;color:var(--faint);letter-spacing:0;margin-left:.08em}
+.stat span{display:block;margin-top:8px;color:var(--muted);font-size:clamp(14px,1.2vw,18px)}
+.tbl-wrap{width:100%;max-width:1000px;overflow-x:auto}
+table.next{border-collapse:collapse;width:100%;font-size:clamp(16px,1.45vw,22px)}
+table.next td{padding:16px;border-bottom:1px dashed var(--faint);vertical-align:baseline;color:var(--muted)}
+table.next tr:first-child td{border-top:1px dashed var(--faint)}
+table.next td + td{border-left:1px dashed var(--faint);font-family:var(--mono);font-size:.8em;white-space:nowrap;width:1%}
+table.next td:first-child{padding-left:0}
+table.next strong{color:var(--text)}
+table.cmp{border-collapse:collapse;width:100%;max-width:1000px;font-size:clamp(14px,1.2vw,18px)}
+table.cmp th,table.cmp td{text-align:left;padding:8px 16px;border-bottom:1px solid var(--line);vertical-align:baseline}
+table.cmp th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+table.cmp th:first-child,table.cmp td:first-child{padding-left:0}
+table.cmp td:first-child{color:var(--muted);font-family:var(--mono);font-size:.85em}
+table.cmp .y{color:var(--teal-text)} table.cmp .n{color:var(--bad)} table.cmp .m{color:var(--warn)}
+.cover-icon{display:block;height:clamp(88px,10vw,144px);width:auto;color:var(--teal-text);margin:0 0 32px 0;align-self:flex-start}
+.wordmark{height:clamp(24px,2.4vw,32px);width:auto;color:var(--teal);display:block;align-self:flex-start}
+.wordmark.small{height:16px;color:var(--faint)}
+.math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","STIX Two Text",serif;font-weight:400;font-style:normal}
+.brand{position:fixed;left:16px;bottom:16px;z-index:2}
+.counter{position:fixed;right:16px;bottom:16px;font-family:var(--mono);font-size:12px;color:var(--faint);z-index:2}
+a{color:var(--teal-text);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--teal-text);outline-offset:2px}
+.note{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em;max-width:none}
+@media (max-width:640px){.slide{justify-content:flex-start;padding-top:48px;gap:24px}.brand{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="mk teal" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="mk warn" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+</svg>
+<div class="deck" id="deck" tabindex="0">
+
+<!-- type: cover -->
+<section class="slide cover">
+  <svg class="wordmark" aria-label="Electra" role="img" viewBox="0 0 1448 274" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M0 270V5H153V58.3819H58.9332V109.103H142.798V161.718H58.9332V216.618H153V270H0Z" fill="currentColor"/><path d="M238.888 270C197.066 270 183 254.851 183 212.831V5H242.314V216.618H328V270H238.903H238.888Z" fill="currentColor"/><path d="M354 270V5H507V58.3819H412.933V109.103H496.798V161.718H412.933V216.618H507V270H354Z" fill="currentColor"/><path d="M526 137.008C526 61.6903 589.622 0 666.567 0C722.945 0 766.378 30.2741 789.228 74.942L736.283 101.43C724.472 75.3175 698.945 56.3865 666.945 56.3865C622.756 56.3865 590 91.5889 590 136.241C590 180.894 622.756 217.238 666.945 217.238C698.945 217.238 724.095 197.556 736.283 171.444L790 198.307C767.15 243.726 723.717 274 666.567 274C589.228 274 526 212.31 526 136.992V137.008Z" fill="currentColor"/><path d="M861.515 270V58.3819H803V5H979V58.3819H920.485V270H861.515Z" fill="currentColor"/><path d="M1384.78 269.984L1373.36 224.119H1288.97L1277.16 269.984H1217L1276.41 59.9938C1287.06 22.4647 1300.02 2 1333.53 2C1364.76 2 1379.61 22.0886 1389.51 59.2417L1448 270H1384.78V269.984ZM1303.69 173.709H1360.81L1333.01 60.3699L1303.69 173.709Z" fill="currentColor"/><path d="M1145.61 159.565C1183.09 141.866 1196.84 117.235 1196.84 88.7377C1196.84 35.9224 1159.41 5 1107.67 5H1001V269.984H1060.19L1060.75 58.0031H1105.37C1126.36 58.0031 1138.2 71.7273 1138.2 88.769C1137.98 119.504 1105 128.596 1094.08 131.913C1083.16 135.231 1075.7 145.231 1075.7 156.56C1075.7 164.26 1080.25 174.119 1091.82 180.691C1118.2 195.683 1137.75 227.231 1143.49 270H1202C1195.2 210.596 1173.27 173.853 1145.61 159.581V159.565Z" fill="currentColor"/></g></svg>
+  <p class="eyebrow">Team · Month 2026 · audience</p>
+  <h1>Deck title with <em>one accent</em></h1>
+  <ul class="lead-list">
+    <li>Three promises, one line each</li>
+    <li>Each one under forty characters</li>
+    <li>The rest of the deck proves them</li>
+  </ul>
+  <p class="note">Speaker name</p>
+</section>
+
+<!-- type: agenda -->
+<section class="slide">
+  <p class="eyebrow">Agenda</p>
+  <ol class="agenda">
+    <li><strong>Part one.</strong> One line on what this part covers</li>
+    <li><strong>Part two.</strong> Match each item to a part divider</li>
+    <li><strong>Part three.</strong> Four to six items, never more</li>
+    <li><strong>Next steps.</strong> End on the ask</li>
+  </ol>
+</section>
+
+<!-- type: part -->
+<section class="slide part">
+  <p class="eyebrow teal">Part 1</p>
+  <h1>Part title</h1>
+  <p>One sentence that frames the part.</p>
+</section>
+
+<!-- type: quote -->
+<section class="slide">
+  <p class="eyebrow">Definition</p>
+  <blockquote class="quote">"A sourced quote that frames the problem, kept under thirty words."
+    <small>Source name</small>
+  </blockquote>
+  <ul>
+    <li><strong>Bold punchline.</strong> One short sentence that backs it up.</li>
+    <li><strong>Second point.</strong> Each bullet stays under 80 characters.
+      <ul class="sub"><li>A sub-bullet adds one detail, <strong>not a paragraph.</strong></li></ul>
+    </li>
+    <li><strong>Third point.</strong> Three bullets beat five.</li>
+  </ul>
+</section>
+
+<!-- type: bullets -->
+<section class="slide">
+  <p class="eyebrow warn">Problem</p>
+  <h2>The headline states <span class="warn-t">the takeaway</span></h2>
+  <ul>
+    <li><strong>Lead with impact.</strong> What breaks, who feels it, how often.</li>
+    <li><strong>One idea per bullet.</strong> Split a bullet that wraps twice.</li>
+    <li><strong>Color carries meaning.</strong> Teal is good news, orange is a warning.</li>
+  </ul>
+</section>
+
+<!-- type: diagram -->
+<section class="slide">
+  <p class="eyebrow">How it works</p>
+  <h2>A diagram beats <em>a paragraph</em></h2>
+  <div class="diagram">
+    <svg viewBox="0 0 1000 224" role="img" aria-label="Caller box points to a teal service box, which points to a warning store box; a dotted arrow leads down to a planned ghost box">
+      <rect class="box" x="8" y="8" width="296" height="64" rx="8"/>
+      <text x="156" y="32" text-anchor="middle" class="t-b">box</text>
+      <text x="156" y="56" text-anchor="middle" class="t-muted">neutral actor or system</text>
+      <path class="arrow teal" d="M304 40 H350"/>
+      <rect class="box teal" x="352" y="8" width="296" height="64" rx="8"/>
+      <text x="500" y="32" text-anchor="middle" class="t-teal t-b">box teal</text>
+      <text x="500" y="56" text-anchor="middle" class="t-muted">the thing the deck is about</text>
+      <path class="arrow warn" d="M648 40 H694"/>
+      <rect class="box warn" x="696" y="8" width="296" height="64" rx="8"/>
+      <text x="844" y="32" text-anchor="middle" class="t-warn t-b">box warn</text>
+      <text x="844" y="56" text-anchor="middle" class="t-muted">risk or pain point</text>
+      <path class="arrow thin" d="M500 72 V118"/>
+      <rect class="box ghost" x="352" y="120" width="296" height="48" rx="8"/>
+      <text x="500" y="148" text-anchor="middle" class="t-muted">box ghost · planned, not built</text>
+      <text x="8" y="208" class="t-sans" style="font-size:20px"><tspan class="t-b">Shapes sit on the 8 px grid,</tspan> <tspan class="t-teal t-b">arrows and text on its half.</tspan></text>
+    </svg>
+  </div>
+  <p class="note">Source: where the facts come from. Arrows point from caller to callee.</p>
+</section>
+
+<!-- type: stats -->
+<section class="slide">
+  <p class="eyebrow">Numbers</p>
+  <h2>Four numbers, <span class="warn-t">one story</span></h2>
+  <div class="stats">
+    <div class="stat"><b>8</b><span>a count, with what it counts</span></div>
+    <div class="stat"><b>7.8<small>/10</small></b><span>a score, with its scale</span></div>
+    <div class="stat"><b class="warn-t">27%</b><span>a bad number, in orange</span></div>
+    <div class="stat"><b>~40?</b><span>an estimate, marked as one</span></div>
+  </div>
+  <p class="lead">One line on what the numbers mean together.</p>
+</section>
+
+<!-- type: quotes -->
+<section class="slide">
+  <p class="eyebrow">Feedback · survey name · response count</p>
+  <h2>What people said, <em>in their words</em></h2>
+  <div class="cards quotes">
+    <blockquote>Verbatim answer, trimmed but never reworded.</blockquote>
+    <blockquote>Four quotes fill one row on a wide screen.</blockquote>
+    <blockquote>Pick the ones that disagree, not just the ones that agree.</blockquote>
+    <blockquote>Keep each under twenty words.</blockquote>
+  </div>
+</section>
+
+<!-- type: cards -->
+<section class="slide">
+  <p class="eyebrow">Use cases</p>
+  <div class="cards uc">
+    <div><span class="who">tag</span><strong>The need, as the user says it</strong><span>One sentence on what good looks like for them.</span><code><span class="bin">tool</span> verb object --flag</code></div>
+    <div><span class="who">tag</span><strong>Second need</strong><span>Cards line up in a two-column grid.</span><code><span class="bin">tool</span> verb object</code></div>
+    <div><span class="who">tag</span><strong>Third need</strong><span>The command row sticks to the card bottom.</span><code><span class="bin">tool</span> verb object --ttl 6h</code></div>
+    <div><span class="who">tag</span><strong>Fourth need</strong><span>Drop the code row when there is no command.</span><code><span class="bin">tool</span> verb</code></div>
+  </div>
+  <p class="note">Command syntax is illustrative.</p>
+</section>
+
+<!-- type: columns -->
+<section class="slide">
+  <p class="eyebrow">Options</p>
+  <h2>Three homes, one rule each</h2>
+  <div class="cols three">
+    <div class="col teal">
+      <h3>Column title</h3>
+      <span class="ex">example · example · example</span>
+      <ul>
+        <li><strong>The rule in bold</strong></li>
+        <li>What it covers</li>
+        <li>What it never covers</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Neutral column</h3>
+      <span class="ex">example · example</span>
+      <ul>
+        <li><strong>Plain top rule</strong></li>
+        <li>Use it for the baseline</li>
+      </ul>
+    </div>
+    <div class="col warn">
+      <h3>Warning column</h3>
+      <span class="ex">example</span>
+      <ul>
+        <li><strong>Orange top rule</strong></li>
+        <li>Use it for the risky option</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- type: key-value -->
+<section class="slide">
+  <p class="eyebrow">Surface</p>
+  <h2>One term, one line</h2>
+  <dl class="kv">
+    <dt>term</dt><dd>One sentence that defines it for this audience.</dd>
+    <dt>API</dt><dd>Short mono keys on the left, prose on the right.</dd>
+    <dt>CLI</dt><dd>Five rows fit; past seven, split the slide.</dd>
+    <dt>longer key</dt><dd>The key column sizes to the widest key.</dd>
+  </dl>
+</section>
+
+<!-- type: comparison -->
+<section class="slide">
+  <p class="eyebrow">Choice</p>
+  <h2>Option A or option B?</h2>
+  <table class="cmp">
+    <thead><tr><th>criterion</th><th>Option A</th><th>Option B</th></tr></thead>
+    <tbody>
+      <tr><td>criterion one</td><td class="m">mixed result, in orange</td><td class="y">good result, in teal</td></tr>
+      <tr><td>criterion two</td><td class="n">bad result, in red</td><td class="y">good result</td></tr>
+      <tr><td>criterion three</td><td class="y">tie</td><td class="y">tie</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>The verdict in one line.</strong> Name the criterion that decided it.</li>
+  </ul>
+</section>
+
+<!-- type: verdict -->
+<section class="slide">
+  <p class="eyebrow">Before and after</p>
+  <h2>What changes for <em>the user</em></h2>
+  <div class="verdict">
+    <ul class="emo-list bad">
+      <li><span class="emo">❌</span>What goes wrong today</li>
+      <li><span class="emo">❌</span>A second pain, same length</li>
+    </ul>
+    <ul class="emo-list good">
+      <li><span class="emo">✅</span>What the change fixes</li>
+      <li><span class="emo">✅</span>A second win, same length</li>
+      <li><span class="emo">✅</span>Wins can outnumber pains</li>
+    </ul>
+  </div>
+</section>
+
+<!-- type: split -->
+<section class="slide">
+  <p class="eyebrow teal">Demo</p>
+  <blockquote class="said"><h2>"I want <em>the outcome</em>..."</h2></blockquote>
+  <div class="split">
+    <blockquote class="said lines">
+      <p>"... First condition, in the user's voice"</p>
+      <p>"... Second condition"</p>
+      <p>"... Third condition"</p>
+    </blockquote>
+<pre><span class="p">$</span> tool verb object --flag value
+<span class="ok">✔</span> step one <span class="k">resource/name</span> done
+<span class="ok">✔</span> step two done
+<span class="warn">!</span> a warning line
+<span class="c">   a comment line, muted</span></pre>
+  </div>
+</section>
+
+<!-- type: big-number -->
+<section class="slide">
+  <p class="eyebrow">One number</p>
+  <p class="big">42%</p>
+  <p class="lead">One sentence on why this number matters.</p>
+</section>
+
+<!-- type: next-steps -->
+<section class="slide">
+  <p class="eyebrow">Next</p>
+  <h2>First steps</h2>
+  <div class="tbl-wrap"><table class="next">
+    <tbody>
+      <tr><td><strong>First step,</strong> one sentence with its outcome.</td><td><a href="https://linear.app/">SRE-0000</a></td></tr>
+      <tr><td><strong>Second step,</strong> owned and tracked.</td><td><a href="https://linear.app/">SRE-0000</a></td></tr>
+      <tr><td><strong>Third step,</strong> linked to its issue on the right.</td><td><a href="https://linear.app/">SRE-0000</a></td></tr>
+    </tbody>
+  </table></div>
+  <p>Umbrella issue and brainstorm page links go here.</p>
+</section>
+
+<!-- type: closing -->
+<section class="slide">
+  <p class="eyebrow">Questions</p>
+  <h1>The closing question?</h1>
+  <ul>
+    <li><a href="https://www.notion.so/">Reading link one</a></li>
+    <li><a href="https://www.notion.so/">Reading link two</a></li>
+  </ul>
+</section>
+
+</div>
+<div class="brand"><svg class="wordmark small" aria-label="Electra" role="img" viewBox="0 0 1448 274" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M0 270V5H153V58.3819H58.9332V109.103H142.798V161.718H58.9332V216.618H153V270H0Z" fill="currentColor"/><path d="M238.888 270C197.066 270 183 254.851 183 212.831V5H242.314V216.618H328V270H238.903H238.888Z" fill="currentColor"/><path d="M354 270V5H507V58.3819H412.933V109.103H496.798V161.718H412.933V216.618H507V270H354Z" fill="currentColor"/><path d="M526 137.008C526 61.6903 589.622 0 666.567 0C722.945 0 766.378 30.2741 789.228 74.942L736.283 101.43C724.472 75.3175 698.945 56.3865 666.945 56.3865C622.756 56.3865 590 91.5889 590 136.241C590 180.894 622.756 217.238 666.945 217.238C698.945 217.238 724.095 197.556 736.283 171.444L790 198.307C767.15 243.726 723.717 274 666.567 274C589.228 274 526 212.31 526 136.992V137.008Z" fill="currentColor"/><path d="M861.515 270V58.3819H803V5H979V58.3819H920.485V270H861.515Z" fill="currentColor"/><path d="M1384.78 269.984L1373.36 224.119H1288.97L1277.16 269.984H1217L1276.41 59.9938C1287.06 22.4647 1300.02 2 1333.53 2C1364.76 2 1379.61 22.0886 1389.51 59.2417L1448 270H1384.78V269.984ZM1303.69 173.709H1360.81L1333.01 60.3699L1303.69 173.709Z" fill="currentColor"/><path d="M1145.61 159.565C1183.09 141.866 1196.84 117.235 1196.84 88.7377C1196.84 35.9224 1159.41 5 1107.67 5H1001V269.984H1060.19L1060.75 58.0031H1105.37C1126.36 58.0031 1138.2 71.7273 1138.2 88.769C1137.98 119.504 1105 128.596 1094.08 131.913C1083.16 135.231 1075.7 145.231 1075.7 156.56C1075.7 164.26 1080.25 174.119 1091.82 180.691C1118.2 195.683 1137.75 227.231 1143.49 270H1202C1195.2 210.596 1173.27 173.853 1145.61 159.581V159.565Z" fill="currentColor"/></g></svg></div>
+<div class="counter" id="counter"></div>
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var counter=document.getElementById('counter');
+  var key='deck-slide:'+location.pathname;
+  var current=0;
+  counter.textContent='1 / '+slides.length;
+  function setCurrent(i){
+    current=i;
+    counter.textContent=(i+1)+' / '+slides.length;
+    try{localStorage.setItem(key,String(i));}catch(e){}
+  }
+  function go(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    slides[i].scrollIntoView({block:'start'});
+    setCurrent(i);
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(current+1);}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(current-1);}
+    else if(e.key==='Home'){e.preventDefault();go(0);}
+    else if(e.key==='End'){e.preventDefault();go(slides.length-1);}
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting&&en.intersectionRatio>0.5){setCurrent(slides.indexOf(en.target));}
+      });
+    },{root:deck,threshold:[0.5]});
+    slides.forEach(function(s){io.observe(s);});
+  }
+  var saved=null; try{saved=parseInt(localStorage.getItem(key),10);}catch(e){}
+  if(saved&&saved>0&&saved<slides.length){deck.style.scrollBehavior='auto';go(saved);deck.style.scrollBehavior='';}
+  deck.focus({preventScroll:true});
+})();
+</script>
+</body>
+</html>

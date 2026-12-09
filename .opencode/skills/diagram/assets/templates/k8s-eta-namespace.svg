@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 552" width="1000" height="552" role="img" aria-label="Kubernetes view of one namespace on the platform-blue cluster: an Ingress routes to a Service that selects two Pods managed by a Deployment; the Deployment mounts a ConfigMap and a Secret, an ExternalSecret fills the Secret from Secrets Manager">
+<title>eta namespace on platform-blue</title>
+<style>
+:root{color-scheme:light dark;--c4b:#444444;--card:#ffffff;--surface:#ffffff;--line:rgba(11,41,54,.25);--text:#021715;--muted:#5d6968;--faint:#b3bcbb;--teal:#118a91;--teal-text:#0e7077;--mark:#43f5ba;--ink:#0b2936;--inv:#ffffff;--pale:#e7fffc;--warn:#e05500;--warn-mark:#e05500;--ok:#0b7f39;--bad:#d41132;--blue:#366ea0;--sky:#2c709e;--steel:#3b6da2;--indigo:#5e64a2;--violet:#5566a3;--gold:#8a6a1a;--grey:#2d2f2f;--teal-muted:#127882}
+@media (prefers-color-scheme:dark){:root{--c4b:#aaaaaa;--card:#191919;--surface:#0b2936;--line:rgba(231,255,252,.25);--text:#ffffff;--muted:#b3bcbb;--faint:#5d6968;--teal:#43f5ba;--teal-text:#43f5ba;--mark:#43f5ba;--ink:#118a91;--inv:#ffffff;--pale:rgba(231,255,252,.07);--warn:#ffb070;--warn-mark:#ffb070;--ok:#7ffad1;--bad:#ff6b57;--blue:#5fadf3;--sky:#48b0f5;--steel:#65abf6;--indigo:#939cff;--violet:#86a0ff;--gold:#e2b84a;--grey:#ededed;--teal-muted:#2ac0a6}}
+svg{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+text{fill:var(--text)}
+.box{fill:var(--surface);stroke:var(--line);stroke-width:1.3}
+.box.teal{stroke:var(--teal);stroke-width:1.8} .box.warn{stroke:var(--warn-mark);stroke-width:1.6} .box.blue{stroke:var(--blue);stroke-width:1.6} .box.sky{stroke:var(--sky);stroke-width:1.6} .box.steel{stroke:var(--steel);stroke-width:1.6} .box.indigo{stroke:var(--indigo);stroke-width:1.6} .box.violet{stroke:var(--violet);stroke-width:1.6} .box.gold{stroke:var(--gold);stroke-width:1.6} .box.grey{stroke:var(--grey);stroke-width:1.6} .box.ghost{fill:none;stroke-dasharray:4 5} .box.fill{fill:var(--ink);stroke:none} .box.bad{stroke:var(--bad);stroke-width:1.6} .box.ok{stroke:var(--ok);stroke-width:1.6} .zone{fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:6 4} .zone.ok{stroke:var(--ok)}
+.t-muted{fill:var(--muted)} .t-teal{fill:var(--teal-text)} .t-warn{fill:var(--warn)} .t-bad{fill:var(--bad)} .t-ok{fill:var(--ok)} .t-blue{fill:var(--blue)} .t-sky{fill:var(--sky)} .t-steel{fill:var(--steel)} .t-indigo{fill:var(--indigo)} .t-violet{fill:var(--violet)} .t-gold{fill:var(--gold)} .t-grey{fill:var(--grey)} .t-inv{fill:var(--inv)} .t-b{font-weight:700} .t-s{font-size:11px} .t-xs{font-size:10px}
+.t-sans{font-family:"Aeonik",Inter,system-ui,-apple-system,"Segoe UI",sans-serif} .lbl{letter-spacing:.12em;font-size:11px}
+.arrow{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#arr)} .arrow.teal{stroke:var(--teal);marker-end:url(#arr-teal)} .arrow.warn{stroke:var(--warn-mark);marker-end:url(#arr-warn)} .arrow.bad{stroke:var(--bad);marker-end:url(#arr-bad)} .arrow.ok{stroke:var(--ok);marker-end:url(#arr-ok)} .arrow.blue{stroke:var(--blue);marker-end:url(#arr-blue)} .arrow.sky{stroke:var(--sky);marker-end:url(#arr-sky)} .arrow.steel{stroke:var(--steel);marker-end:url(#arr-steel)} .arrow.indigo{stroke:var(--indigo);marker-end:url(#arr-indigo)} .arrow.violet{stroke:var(--violet);marker-end:url(#arr-violet)} .arrow.gold{stroke:var(--gold);marker-end:url(#arr-gold)} .arrow.grey{stroke:var(--grey);marker-end:url(#arr-grey)} .arrow.bi{marker-start:url(#arr)} .arrow.thin{stroke-width:1;stroke-dasharray:3 4} .arrow.bus{marker-end:none} .arrow.dash{stroke-dasharray:6 4}
+.lane{fill:none;stroke:var(--faint);stroke-width:1.2;stroke-dasharray:4 5} .lane.teal{stroke:var(--teal)} .lane.k8s{stroke:#326CE5} .band{fill:var(--pale);stroke:none} .band.k8s{fill:#326CE5;fill-opacity:.08} .t-k8s{fill:#326CE5}
+.mk{fill:var(--muted)} .mk.teal{fill:var(--teal)} .mk.warn{fill:var(--warn-mark)} .mk.bad{fill:var(--bad)} .mk.ok{fill:var(--ok)} .mk.blue{fill:var(--blue)} .mk.sky{fill:var(--sky)} .mk.steel{fill:var(--steel)} .mk.indigo{fill:var(--indigo)} .mk.violet{fill:var(--violet)} .mk.gold{fill:var(--gold)} .mk.grey{fill:var(--grey)}
+.glyph{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round} .glyph.teal{stroke:var(--teal)} .glyph.inv{stroke:var(--inv)} .glyph.w{stroke:#ffffff} .glyph.k{stroke:#1F2328}
+.c4-person{fill:#08427B;stroke:#073B6F} .c4-system{fill:#1168BD;stroke:#3C7FC0} .c4-container{fill:#438DD5;stroke:#3C7FC0} .c4-component{fill:#85BBF0;stroke:#78A8D8} .c4-ext{fill:#999999;stroke:#8A8A8A} .c4-extperson{fill:#686868;stroke:#5A5A5A}
+.c4-node{fill:var(--card);stroke:#888888;stroke-width:1.2} .c4-arm{stroke-width:1.5;fill:none}
+.c4-bound{fill:none;stroke:var(--c4b);stroke-width:1.2;stroke-dasharray:6 4} .t-w{fill:#ffffff} .t-w2{fill:#ffffff;fill-opacity:.85} .t-k{fill:#1F2328} .t-k2{fill:#424A53}
+.arrow.c4{stroke:#707070;marker-end:url(#arr-c4)} .arrow.c4.bi{marker-start:url(#arr-c4)} .mk.c4{fill:#707070} .t-c4{fill:#707070}
+.step{fill:#1168BD} .step text{fill:#ffffff;font-size:10px;font-weight:700}
+.k8s-hep{fill:#326CE5;stroke:#326CE5;stroke-width:6;stroke-linejoin:round} .k8s-g{fill:none;stroke:#ffffff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round} .k8s-l{fill:#ffffff;font-size:14px;font-weight:700}
+.arrow.k8s{stroke:#326CE5;marker-end:url(#arr-k8s)} .mk.k8s{fill:#326CE5}
+</style>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk " d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk teal" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk warn" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk c4" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-k8s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk k8s" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk bad" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk ok" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk blue" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk sky" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-steel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk steel" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk indigo" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk violet" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk gold" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arr-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk grey" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<defs>
+<symbol id="k8s-pod" viewBox="0 0 100 100"><polygon class="k8s-hep" points="50.0,6.0 86.0,23.3 94.8,62.2 70.0,93.4 30.0,93.4 5.2,62.2 14.0,23.3"/><g class="k8s-g" transform="translate(29 16) scale(2.6)"><path d="M8 1.5 l6 3.25 v6.5 l-6 3.25 -6 -3.25 v-6.5z M2 4.75 L8 8 l6 -3.25 M8 8 v6.5"/></g><text x="50" y="82" text-anchor="middle" class="k8s-l">pod</text></symbol>
+<symbol id="k8s-deploy" viewBox="0 0 100 100"><polygon class="k8s-hep" points="50.0,6.0 86.0,23.3 94.8,62.2 70.0,93.4 30.0,93.4 5.2,62.2 14.0,23.3"/><g class="k8s-g" transform="translate(29 16) scale(2.6)"><path d="M3.5 7 a4.5 4.5 0 0 1 8.5 -2.5 M12.5 9 a4.5 4.5 0 0 1 -8.5 2.5 M12 2 v2.5 h-2.5 M4 14 v-2.5 h2.5"/></g><text x="50" y="82" text-anchor="middle" class="k8s-l">deploy</text></symbol>
+<symbol id="k8s-svc" viewBox="0 0 100 100"><polygon class="k8s-hep" points="50.0,6.0 86.0,23.3 94.8,62.2 70.0,93.4 30.0,93.4 5.2,62.2 14.0,23.3"/><g class="k8s-g" transform="translate(29 16) scale(2.6)"><circle cx="8" cy="8" r="2.2"/><path d="M8 5.8 V2 M8 10.2 V14 M5.8 8 H2 M10.2 8 H14"/></g><text x="50" y="82" text-anchor="middle" class="k8s-l">svc</text></symbol>
+<symbol id="k8s-ing" viewBox="0 0 100 100"><polygon class="k8s-hep" points="50.0,6.0 86.0,23.3 94.8,62.2 70.0,93.4 30.0,93.4 5.2,62.2 14.0,23.3"/><g class="k8s-g" transform="translate(29 16) scale(2.6)"><path d="M1 8 h6 M5 5.5 l2.5 2.5 -2.5 2.5 M9 2 h6 v12 h-6"/></g><text x="50" y="82" text-anchor="middle" class="k8s-l">ing</text></symbol>
+<symbol id="k8s-cm" viewBox="0 0 100 100"><polygon class="k8s-hep" points="50.0,6.0 86.0,23.3 94.8,62.2 70.0,93.4 30.0,93.4 5.2,62.2 14.0,23.3"/><g class="k8s-g" transform="translate(29 16) scale(2.6)"><path d="M3.5 1.5 h6 l3 3 v10 h-9z M9.5 1.5 v3 h3 M6 8 h4 M6 11 h4"/></g><text x="50" y="82" text-anchor="middle" class="k8s-l">cm</text></symbol>
+<symbol id="k8s-secret" viewBox="0 0 100 100"><polygon class="k8s-hep" points="50.0,6.0 86.0,23.3 94.8,62.2 70.0,93.4 30.0,93.4 5.2,62.2 14.0,23.3"/><g class="k8s-g" transform="translate(29 16) scale(2.6)"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7 v-2.5 a2.5 2.5 0 0 1 5 0 v2.5"/></g><text x="50" y="82" text-anchor="middle" class="k8s-l">secret</text></symbol>
+<symbol id="k8s-crd" viewBox="0 0 100 100"><polygon class="k8s-hep" points="50.0,6.0 86.0,23.3 94.8,62.2 70.0,93.4 30.0,93.4 5.2,62.2 14.0,23.3"/><g class="k8s-g" transform="translate(29 16) scale(2.6)"><path d="M8 1.5 l5.5 3 v7 l-5.5 3 -5.5 -3 v-7z M8 5 v6 M5 8 h6"/></g><text x="50" y="82" text-anchor="middle" class="k8s-l">crd</text></symbol>
+<symbol id="k8s-hpa" viewBox="0 0 100 100"><polygon class="k8s-hep" points="50.0,6.0 86.0,23.3 94.8,62.2 70.0,93.4 30.0,93.4 5.2,62.2 14.0,23.3"/><g class="k8s-g" transform="translate(29 16) scale(2.6)"><path d="M2 14 L14 2 M2 14 v-5 M2 14 h5 M14 2 h-5 M14 2 v5"/></g><text x="50" y="82" text-anchor="middle" class="k8s-l">hpa</text></symbol>
+<symbol id="k8s-node" viewBox="0 0 100 100"><polygon class="k8s-hep" points="50.0,6.0 86.0,23.3 94.8,62.2 70.0,93.4 30.0,93.4 5.2,62.2 14.0,23.3"/><g class="k8s-g" transform="translate(29 16) scale(2.6)"><path d="M8 1 l6 3.5 v7 l-6 3.5 -6 -3.5 v-7z M5.5 6 L3.5 8 5.5 10 M10.5 6 L12.5 8 10.5 10"/></g><text x="50" y="82" text-anchor="middle" class="k8s-l">node</text></symbol>
+</defs>
+<rect class="box " x="16" y="168" width="144" height="48" rx="8"/>
+<text x="88.0" y="195" text-anchor="middle" class="">AWS ALB</text>
+<g class="glyph " transform="translate(136 184.0)"><path d="M5 13 h8 a3 3 0 0 0 0 -6 a4 4 0 0 0 -8 -1 a3.5 3.5 0 0 0 0 7z"/></g>
+<text x="200" y="32" class="t-muted lbl">CLUSTER: PLATFORM-BLUE [EKS AUTO MODE]</text>
+<rect class="lane k8s" x="200" y="40" width="784" height="464" rx="12"/>
+<rect class="band k8s" x="216" y="56" width="752" height="432" rx="8"/>
+<text x="232" y="80" class="t-k8s t-b t-s">namespace: eta</text>
+<use href="#k8s-ing" x="280" y="160" width="64" height="64"/>
+<text x="312" y="240" text-anchor="middle" class="t-b">eta</text>
+<text x="312" y="256" text-anchor="middle" class="t-muted t-s">host eta.&lt;env&gt;.electra.zone</text>
+<use href="#k8s-svc" x="448" y="160" width="64" height="64"/>
+<text x="480" y="240" text-anchor="middle" class="t-b">eta</text>
+<text x="480" y="256" text-anchor="middle" class="t-muted t-s">ClusterIP :8080</text>
+<use href="#k8s-pod" x="624" y="104" width="64" height="64"/>
+<text x="656" y="184" text-anchor="middle" class="t-b">eta-7d9f-a</text>
+<text x="656" y="200" text-anchor="middle" class="t-muted t-s">ready 1/1</text>
+<use href="#k8s-pod" x="624" y="216" width="64" height="64"/>
+<text x="656" y="296" text-anchor="middle" class="t-b">eta-7d9f-b</text>
+<text x="656" y="312" text-anchor="middle" class="t-muted t-s">ready 1/1</text>
+<use href="#k8s-deploy" x="816" y="160" width="64" height="64"/>
+<text x="888" y="188" class="t-b">eta</text>
+<text x="888" y="204" class="t-muted t-s">replicas 2</text>
+<use href="#k8s-cm" x="584" y="368" width="64" height="64"/>
+<text x="616" y="448" text-anchor="middle" class="t-b">eta-config</text>
+<text x="616" y="464" text-anchor="middle" class="t-muted t-s">Flux substitution keys</text>
+<use href="#k8s-secret" x="744" y="368" width="64" height="64"/>
+<text x="776" y="448" text-anchor="middle" class="t-b">eta-db</text>
+<text x="776" y="464" text-anchor="middle" class="t-muted t-s">db_runtime_password</text>
+<use href="#k8s-crd" x="880" y="368" width="64" height="64"/>
+<text x="912" y="448" text-anchor="middle" class="t-b">eta-db</text>
+<text x="912" y="464" text-anchor="middle" class="t-muted t-s">ExternalSecret</text>
+<path class="arrow c4" d="M160 192 H278"/>
+<path class="arrow k8s" d="M344 192 H446"/>
+<text x="396" y="186" text-anchor="middle" class="t-muted t-s">route</text>
+<path class="arrow k8s" d="M512 192 H568 V136 H622"/>
+<text x="596" y="130" text-anchor="middle" class="t-muted t-s">select</text>
+<path class="arrow k8s" d="M568 192 V248 H622"/>
+<path class="arrow k8s" d="M816 192 H752 V136 H690"/>
+<text x="720" y="130" text-anchor="middle" class="t-muted t-s">manage</text>
+<path class="arrow k8s" d="M752 192 V248 H690"/>
+<path class="arrow k8s" d="M848 224 V336 H616 V366"/>
+<text x="812" y="330" text-anchor="middle" class="t-muted t-s">mounts</text>
+<path class="arrow k8s" d="M776 336 V366"/>
+<path class="arrow k8s" d="M880 400 H810"/>
+<text x="844" y="394" text-anchor="middle" class="t-muted t-s">fills</text>
+<text x="16" y="532" class="t-muted t-sans" style="font-size:14px">Kubernetes. One namespace, official resource icons. Arrows point from caller to callee.</text>
+</svg>
