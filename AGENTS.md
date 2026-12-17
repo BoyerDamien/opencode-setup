@@ -22,6 +22,7 @@ Centralized, version-controlled OpenCode config: agents, subagents, skills, comm
 - Do not introduce build, lint, or CI workflows unless the repo needs them. Existing checks:
   `node --test` (from the repo), `bin/verify-install.sh` (after installation), and `OPENCODE_INTEGRATION=1 node --test`
   (runtime smoke test; needs the OpenCode 2.4.1 service already running; report passed, failed and skipped separately).
+- `gitleaks` (pinned in `mise.toml`) is a local pre-commit check, not a build, lint or CI workflow.
 
 ## Reducing agent hallucinations
 
@@ -35,8 +36,8 @@ in code generation tasks. Full details and sources in
 - Use **real-code examples** of 3-10 lines, copied from this repo.
 - Pair every **"Don't"** with a **"Do"**.
 - For multi-step tasks, write **numbered procedural workflows**.
-- **Test before claiming done** (`bash -n` on shell scripts, `git grep` for
-  secrets).
+- **Test before claiming done** (`bash -n` on shell scripts, `gitleaks git --staged --redact`
+  before commit).
 - **Quote sources** when citing patterns or numbers; do not paraphrase
   from memory.
 

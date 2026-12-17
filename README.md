@@ -13,7 +13,7 @@ That's it. The `mise install` step is **idempotent** and re-runnable any time.
 
 ## What `mise install` does
 
-Runs the `postinstall` hook chain defined in `mise.toml`, which executes two scripts in order:
+`mise install` also installs the pinned tools in `mise.toml`, including `gitleaks` 8.30.1, used by `gitleaks git --staged --redact` before commit. It then runs the `postinstall` hook chain defined in `mise.toml`, which executes two scripts in order:
 
 ### 1. `bin/setup-zshrc.sh` — shell environment
 
@@ -127,7 +127,7 @@ export OPENCODE_ENABLE_EXA=1
 opencode-setup/
 ├── opencode.json              # root OpenCode config (instructions, permissions)
 ├── tui.json                   # TUI settings
-├── mise.toml                  # postinstall hooks
+├── mise.toml                  # tools + postinstall hooks
 ├── bin/
 │   ├── setup-zshrc.sh         # idempotent zshrc + zshenv patcher
 │   ├── setup-opencode.sh      # idempotent symlink installer for ~/.config/opencode

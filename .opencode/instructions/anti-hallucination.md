@@ -104,7 +104,7 @@ For this repo:
 
 Anthropic best practice: ask the agent to self-verify before returning.
 For this repo the equivalent is to run `bash -n` on shell scripts and
-`git grep` for secrets before commit.
+`gitleaks git --staged --redact` before commit.
 
 ## 8. Quote before answering
 
