@@ -97,6 +97,35 @@ test('missing instruction fails', async t => {
   const f = await fixture(t); await f.config({ instructions: ['instructions/absent.md'] });
   result(f, false, /MISSING/);
 });
+test('instruction that is a directory fails with NOT FILE', async t => {
+  const f = await fixture(t); await f.config({ instructions: ['instructions'] });
+  result(f, false, /NOT FILE/);
+});
+test('instruction that is an empty directory fails with NOT FILE', async t => {
+  const f = await fixture(t); await fs.mkdir(path.join(f.repo, '.opencode/instructions/empty'));
+  await f.config({ instructions: ['instructions/empty'] });
+  result(f, false, /NOT FILE/);
+});
+test('symlink to a regular file is accepted', async t => {
+  const f = await fixture(t);
+  await fs.symlink('rule.md', path.join(f.repo, '.opencode/instructions/link.md'));
+  await f.config({ instructions: ['instructions/link.md'] });
+  assert.match(f.run().stdout, /instructions: ok=1 missing=0/);
+  result(f, true);
+});
+test('symlink to a directory fails with NOT FILE', async t => {
+  const f = await fixture(t);
+  await fs.symlink(path.join(f.repo, '.opencode/agents'), path.join(f.repo, '.opencode/instructions/dirlink'));
+  await f.config({ instructions: ['instructions/dirlink'] });
+  result(f, false, /NOT FILE/);
+});
+test('broken symlink stays MISSING, not NOT FILE', async t => {
+  const f = await fixture(t);
+  await fs.symlink(path.join(f.root, 'absent'), path.join(f.repo, '.opencode/instructions/broken.md'));
+  await f.config({ instructions: ['instructions/broken.md'] });
+  result(f, false, /MISSING/);
+  assert.doesNotMatch(f.run().stdout, /NOT FILE/);
+});
 test('instruction paths with apostrophes, spaces and newline are not split', async t => {
   const f = await fixture(t, 'custom', true); const name = "instructions/rule's name\nsecond.md";
   await fs.writeFile(path.join(f.global, name), 'rule'); await f.config({ instructions: [name] });
