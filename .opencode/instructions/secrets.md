@@ -10,5 +10,5 @@ Never commit secrets, API keys, tokens, credentials, or any sensitive data to th
 
 ## Before committing
 - `gitleaks git --staged --redact` must exit 0 (run from the repo root).
-- If `gitleaks` is not found, run `mise install gitleaks@8.30.1` and retry; never skip the scan or substitute `git grep`.
+- If `gitleaks` is not found, run `(cd ~ && mise install gitleaks@8.30.1)` from outside this clone (inside it, mise runs the setup hooks that edit shell and global config), then rerun the scan from the repo root; never skip the scan or substitute `git grep`.
 - Never paste real keys in examples, tests, or commit messages.
