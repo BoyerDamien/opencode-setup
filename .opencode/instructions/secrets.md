@@ -4,10 +4,11 @@
 Never commit secrets, API keys, tokens, credentials, or any sensitive data to this repo. This applies to all files: `opencode.json`, `tui.json`, `mcp`, `provider`, `agent`, `command`, `skill`, `prompt`, and any file under `.opencode/`.
 
 ## How to reference secrets
-- **Environment variable**: `"apiKey": "{env:ANTHROPIC_API_KEY}"` — the user sets it in their shell or `~/.config/opencode/opencode.json`.
+- **Environment variable**: `"apiKey": "{env:ANTHROPIC_API_KEY}"` — the user sets it in their shell.
 - **External file**: `"apiKey": "{file:~/.secrets/openai-key}"` — keep secrets outside the repo entirely.
-- **Per-user override**: users can extend or override settings via `~/.config/opencode/opencode.json` (global) or per-project overrides — keep this repo generic.
+- **Per-user override**: after `bin/setup-opencode.sh`, `~/.config/opencode/opencode.json` is a symlink to this repo's `opencode.json`; put only `{env:…}` or `{file:…}` references there, never a value. Use per-project overrides for user-specific settings — keep this repo generic.
 
 ## Before committing
-- `git grep -iE 'sk-[a-z0-9]{20,}|api[_-]?key|token|secret|password|bearer'` must return nothing.
+- `gitleaks git --staged --redact` must exit 0 (run from the repo root).
+- If `gitleaks` is not found, run `(cd ~ && mise install gitleaks@8.30.1)` from outside this clone (inside it, mise runs the setup hooks that edit shell and global config), then rerun the scan from the repo root; never skip the scan or substitute `git grep`.
 - Never paste real keys in examples, tests, or commit messages.

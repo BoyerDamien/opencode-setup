@@ -61,7 +61,7 @@ for entry in sys.argv[3:]:
         ok += 1
 
 print("\n=== instructions audit ===")
-inst_ok = inst_missing = errors = 0
+inst_ok = inst_missing = inst_notfile = errors = 0
 config = os.path.join(global_dir, "opencode.json")
 try:
     with open(config, encoding="utf-8") as f:
@@ -76,20 +76,23 @@ try:
     for p in instructions:
         # Preserve the original GLOBAL prefix semantics, even for leading '/'.
         full = global_dir + "/" + p
-        if os.path.exists(full):
-            print(f"  ok       {p}")
-            inst_ok += 1
-        else:
+        if not os.path.exists(full):
             print(f"  MISSING  {p}  (-> {full} does not exist)")
             inst_missing += 1
+        elif not os.path.isfile(full):
+            print(f"  NOT FILE  {p}  (-> {full} is not a regular file)")
+            inst_notfile += 1
+        else:
+            print(f"  ok       {p}")
+            inst_ok += 1
 except (OSError, ValueError) as e:
     print(f"verify-install: failed to read/parse/validate {config}: {e}", file=sys.stderr)
     errors += 1
 
 print("\n---")
 print(f"symlinks: ok={ok} missing={missing} broken={broken} wrong={wrong}")
-print(f"instructions: ok={inst_ok} missing={inst_missing} errors={errors}")
-sys.exit(1 if missing + broken + wrong + inst_missing + errors else 0)
+print(f"instructions: ok={inst_ok} missing={inst_missing} notfile={inst_notfile} errors={errors}")
+sys.exit(1 if missing + broken + wrong + inst_missing + inst_notfile + errors else 0)
 PY
 )"; then
   printf '%s\n' "$audit"

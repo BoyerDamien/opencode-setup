@@ -93,8 +93,9 @@ bugs.
 For this repo:
 
 - Never commit secrets. Use `{env:VAR}` or `{file:path}` references.
-- Never add build, lint, or test workflows unless the repo actually
-  needs them. Currently there are none.
+- Never add build, lint, or CI workflows unless the repo needs them. Existing
+  checks: `node --test`, `bin/verify-install.sh`,
+  `OPENCODE_INTEGRATION=1 node --test` (see AGENTS.md).
 - Never modify `secrets.md` from an agent context; it is the policy.
 - Idempotent scripts only: every setup script must be re-runnable without
   side effects beyond the intended change.
@@ -103,7 +104,7 @@ For this repo:
 
 Anthropic best practice: ask the agent to self-verify before returning.
 For this repo the equivalent is to run `bash -n` on shell scripts and
-`git grep` for secrets before commit.
+`gitleaks git --staged --redact` before commit.
 
 ## 8. Quote before answering
 

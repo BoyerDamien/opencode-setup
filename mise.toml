@@ -1,4 +1,5 @@
 [tools]
+gitleaks = "8.30.1"
 terraform-ls = "0.39.0"
 "go:github.com/blackwell-systems/agent-lsp/cmd/agent-lsp" = "v0.16.0"
 
